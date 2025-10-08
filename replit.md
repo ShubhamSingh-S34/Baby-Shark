@@ -1,0 +1,99 @@
+# Educational Platform for Children
+
+## Overview
+
+This is an interactive educational platform designed for children aged 2-8 years. The application provides age-appropriate learning content across multiple topics (Animals, Space, Nature, Colors, Numbers, Music) through four main activity types: Cue Cards, Quizzes, Games, and Stories. All content is dynamically generated using AI (OpenAI GPT-5 and Google Gemini) with comprehensive fallback content when API quotas are exceeded, ensuring the platform remains fully functional at all times.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Framework**: React 18 with TypeScript and Vite as the build tool
+
+**UI Components**: Radix UI primitives with shadcn/ui component library for consistent, accessible interface elements
+
+**Styling Strategy**: 
+- Tailwind CSS with custom design system inspired by Khan Academy Kids and ABCmouse
+- Custom CSS variables for theme colors defined in HSL format
+- Age-appropriate design scaling (2-4, 4-6, 6-8 age groups with different font sizes and color intensities)
+- Three primary fonts: Comfortaa (headings), Nunito (body), Comic Neue (playful accents)
+
+**State Management**:
+- TanStack Query (React Query) for server state and API caching
+- localStorage for persisting child profile data (name, age group, selected topic)
+- Local component state using React hooks
+
+**Routing**: Single-page application with conditional rendering (Registration → Dashboard) based on localStorage profile
+
+**Key Design Patterns**:
+- Component composition with reusable UI primitives
+- Custom hooks for mobile detection and toast notifications
+- Query key-based data fetching with automatic caching and refetching
+
+### Backend Architecture
+
+**Server Framework**: Express.js with TypeScript in ES Module mode
+
+**Request/Response Flow**:
+- JSON body parsing middleware
+- Request logging with duration tracking for API endpoints
+- Error handling middleware for consistent error responses
+
+**API Endpoints**:
+- POST `/api/content/cuecards` - Generates 15 cue cards with AI-generated images
+- POST `/api/content/quizzes` - Creates multiple-choice quiz questions
+- POST `/api/content/games` - Generates matching/interactive game content
+- POST `/api/content/stories` - Creates narrative story content with images
+
+**AI Integration Strategy**:
+- Primary content generation via OpenAI GPT-5 (text) and Google Gemini 2.0 (images)
+- Graceful degradation to pre-generated fallback content when API limits exceeded
+- Parallel image generation for cue cards to optimize load times
+- Base64-encoded data URLs for image delivery
+
+**Development Tooling**:
+- Vite development server with HMR in middleware mode
+- Custom logging with formatted timestamps
+- Runtime error overlay for development
+
+### Data Storage
+
+**Current Implementation**: In-memory storage via `MemStorage` class (no database persistence)
+
+**Client-Side Storage**: 
+- localStorage for child profile persistence across sessions
+- No server-side session management
+
+**Content Caching**: TanStack Query handles client-side caching of generated content with query key invalidation
+
+### External Dependencies
+
+**AI Services**:
+- **OpenAI API**: GPT-5 model for generating educational content (cue cards, quizzes, stories, games) with structured JSON responses
+- **Google Gemini API**: Gemini 2.0 Flash Preview for image generation with child-friendly, educational styling
+
+**Database**:
+- Drizzle ORM configured for PostgreSQL via `@neondatabase/serverless`
+- Connection URL expected via `DATABASE_URL` environment variable
+- Currently not actively used (storage layer is in-memory only)
+
+**UI Framework**:
+- Radix UI primitives for accessible component foundation
+- shadcn/ui component system (New York style variant)
+- Tailwind CSS for utility-first styling
+
+**Build & Development**:
+- Vite for frontend bundling and dev server
+- esbuild for server-side bundling
+- TypeScript with strict mode enabled
+
+**Fonts**: Google Fonts CDN for Comfortaa, Nunito, and Comic Neue font families
+
+**Key Environment Variables Required**:
+- `OPENAI_API_KEY` - For content generation
+- `GEMINI_API_KEY` - For image generation
+- `DATABASE_URL` - For PostgreSQL connection (currently configured but unused)
