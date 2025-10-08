@@ -12,6 +12,12 @@ import {
   generateQuizImage,
   generateStoryImage,
 } from "./ai/gemini";
+import {
+  getFallbackCueCards,
+  getFallbackQuizzes,
+  getFallbackStories,
+  getFallbackGame,
+} from "./ai/fallback";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Generate cue cards with AI images
@@ -19,12 +25,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { topic, ageGroup } = req.body;
       
-      const cards = await generateCueCards(topic, ageGroup, 15);
+      let cards;
+      try {
+        cards = await generateCueCards(topic, ageGroup, 15);
+      } catch (apiError) {
+        console.warn("OpenAI API error, using fallback content:", apiError);
+        cards = getFallbackCueCards(topic);
+      }
       
       // Generate images for each card in parallel
       const cardsWithImages = await Promise.all(
         cards.map(async (card, index) => {
-          const imageUrl = await generateCueCardImage(card.title, topic, ageGroup);
+          let imageUrl;
+          try {
+            imageUrl = await generateCueCardImage(card.title, topic, ageGroup);
+          } catch (imgError) {
+            console.warn("Image generation error, using placeholder:", imgError);
+            imageUrl = `data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZTZjZCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmZjZiNmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7wn46oPC90ZXh0Pjwvc3ZnPg==`;
+          }
           return {
             id: `card-${index}`,
             title: card.title,
@@ -48,12 +66,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { topic, ageGroup } = req.body;
       
-      const quizzes = await generateQuizzes(topic, ageGroup, 4);
+      let quizzes;
+      try {
+        quizzes = await generateQuizzes(topic, ageGroup, 4);
+      } catch (apiError) {
+        console.warn("OpenAI API error, using fallback content:", apiError);
+        quizzes = getFallbackQuizzes(topic);
+      }
       
       // Generate images for each quiz
       const quizzesWithImages = await Promise.all(
         quizzes.map(async (quiz, index) => {
-          const imageUrl = await generateQuizImage(quiz.question, topic, ageGroup);
+          let imageUrl;
+          try {
+            imageUrl = await generateQuizImage(quiz.question, topic, ageGroup);
+          } catch (imgError) {
+            console.warn("Image generation error, using placeholder:", imgError);
+            imageUrl = `data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZTZjZCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmZjZiNmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7imZQ8L3RleHQ+PC9zdmc+`;
+          }
           return {
             id: `quiz-${index}`,
             question: quiz.question,
@@ -78,12 +108,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { topic, ageGroup } = req.body;
       
-      const stories = await generateStories(topic, ageGroup, 2);
+      let stories;
+      try {
+        stories = await generateStories(topic, ageGroup, 2);
+      } catch (apiError) {
+        console.warn("OpenAI API error, using fallback content:", apiError);
+        stories = getFallbackStories(topic);
+      }
       
       // Generate images for each story
       const storiesWithImages = await Promise.all(
         stories.map(async (story, index) => {
-          const imageUrl = await generateStoryImage(story.title, topic, ageGroup);
+          let imageUrl;
+          try {
+            imageUrl = await generateStoryImage(story.title, topic, ageGroup);
+          } catch (imgError) {
+            console.warn("Image generation error, using placeholder:", imgError);
+            imageUrl = `data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZTZjZCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmZjZiNmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7wn5OWPC90ZXh0Pjwvc3ZnPg==`;
+          }
           return {
             id: `story-${index}`,
             title: story.title,
@@ -107,7 +149,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { topic, ageGroup } = req.body;
       
-      const gameData = await generateGame(topic, ageGroup);
+      let gameData;
+      try {
+        gameData = await generateGame(topic, ageGroup);
+      } catch (apiError) {
+        console.warn("OpenAI API error, using fallback content:", apiError);
+        gameData = getFallbackGame(topic);
+      }
       
       const game = {
         id: "game-1",

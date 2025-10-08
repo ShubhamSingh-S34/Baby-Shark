@@ -21,14 +21,24 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
 
   const handleRightClick = (id: string) => {
     if (selectedLeft) {
-      setMatches({ ...matches, [selectedLeft]: id });
-      setSelectedLeft(null);
+      const leftItem = game.items.find(item => item.id === selectedLeft);
+      const rightItem = game.items.find(item => item.id === id);
       
-      if (Object.keys(matches).length + 1 === leftItems.length) {
-        setTimeout(() => {
-          if (onComplete) onComplete();
-        }, 1000);
+      if (leftItem && rightItem && leftItem.matchId === id) {
+        setMatches(prevMatches => {
+          const newMatches = { ...prevMatches, [selectedLeft]: id };
+          
+          if (Object.keys(newMatches).length === leftItems.length) {
+            setTimeout(() => {
+              if (onComplete) onComplete();
+            }, 1000);
+          }
+          
+          return newMatches;
+        });
       }
+      
+      setSelectedLeft(null);
     }
   };
 
