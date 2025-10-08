@@ -27,8 +27,16 @@ export default function QuizCard({ quiz, onComplete }: QuizCardProps) {
     <Card className="p-8 max-w-4xl mx-auto">
       <div className="space-y-8">
         <div className="text-center space-y-4">
-          <div className="w-full h-64 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-xl flex items-center justify-center">
-            <span className="text-8xl">❓</span>
+          <div className="w-full h-64 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-xl flex items-center justify-center overflow-hidden">
+            {quiz.imageUrl ? (
+              <img 
+                src={quiz.imageUrl} 
+                alt={quiz.question}
+                className="w-full h-full object-cover rounded-xl"
+              />
+            ) : (
+              <span className="text-8xl">❓</span>
+            )}
           </div>
           <h2 className="text-3xl font-playful font-bold text-card-foreground">
             {quiz.question}

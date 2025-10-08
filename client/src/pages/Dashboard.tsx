@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import DashboardHeader from "@/components/DashboardHeader";
 import ContentTabs from "@/components/ContentTabs";
 import CueCardGrid from "@/components/CueCardGrid";
@@ -12,57 +13,40 @@ interface DashboardProps {
   profile: ChildProfile;
 }
 
-// Mock data - TODO: Replace with AI-generated content
-const mockCueCards: CueCard[] = Array.from({ length: 15 }, (_, i) => ({
-  id: `card-${i}`,
-  title: `Learning Card ${i + 1}`,
-  description: `Discover amazing facts about this topic`,
-  imageUrl: "",
-  topicId: "animals",
-  ageGroup: "4-6" as const,
-}));
-
-const mockQuizzes: Quiz[] = Array.from({ length: 4 }, (_, i) => ({
-  id: `quiz-${i}`,
-  question: `Question ${i + 1}: What is the answer?`,
-  options: ["Option A", "Option B", "Option C", "Option D"],
-  correctAnswer: i % 4,
-  topicId: "animals",
-  ageGroup: "4-6" as const,
-}));
-
-const mockGames: Game[] = [
-  {
-    id: "game-1",
-    title: "Match the Items",
-    type: "matching" as const,
-    items: [
-      { id: "1", content: "Item 1", matchId: "a" },
-      { id: "a", content: "Match 1", matchId: "1" },
-      { id: "2", content: "Item 2", matchId: "b" },
-      { id: "b", content: "Match 2", matchId: "2" },
-      { id: "3", content: "Item 3", matchId: "c" },
-      { id: "c", content: "Match 3", matchId: "3" },
-    ],
-    topicId: "animals",
-    ageGroup: "4-6" as const,
-  },
-];
-
-const mockStories: Story[] = Array.from({ length: 2 }, (_, i) => ({
-  id: `story-${i}`,
-  title: `Story ${i + 1}`,
-  content: `Once upon a time in a magical land, there was an amazing adventure waiting to unfold. Children learned wonderful lessons about friendship, kindness, and curiosity...`,
-  imageUrl: "",
-  topicId: "animals",
-  ageGroup: "4-6" as const,
-}));
-
 export default function Dashboard({ profile }: DashboardProps) {
   const [activeTab, setActiveTab] = useState("cuecards");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
   const [currentStoryIndex, setCurrentStoryIndex] = useState(0);
+
+  // Fetch cue cards
+  const { data: cueCardsData, isLoading: loadingCards } = useQuery({
+    queryKey: ['/api/content/cuecards', profile.selectedTopic, profile.ageGroup],
+    enabled: activeTab === 'cuecards',
+  });
+
+  // Fetch quizzes
+  const { data: quizzesData, isLoading: loadingQuizzes } = useQuery({
+    queryKey: ['/api/content/quizzes', profile.selectedTopic, profile.ageGroup],
+    enabled: activeTab === 'quizzes',
+  });
+
+  // Fetch games
+  const { data: gamesData, isLoading: loadingGames } = useQuery({
+    queryKey: ['/api/content/games', profile.selectedTopic, profile.ageGroup],
+    enabled: activeTab === 'games',
+  });
+
+  // Fetch stories
+  const { data: storiesData, isLoading: loadingStories } = useQuery({
+    queryKey: ['/api/content/stories', profile.selectedTopic, profile.ageGroup],
+    enabled: activeTab === 'stories',
+  });
+
+  const cueCards: CueCard[] = (cueCardsData as any)?.cards || [];
+  const quizzes: Quiz[] = (quizzesData as any)?.quizzes || [];
+  const games: Game[] = (gamesData as any)?.game ? [(gamesData as any).game] : [];
+  const stories: Story[] = (storiesData as any)?.stories || [];
 
   return (
     <div className="min-h-screen bg-background">
@@ -74,26 +58,62 @@ export default function Dashboard({ profile }: DashboardProps) {
       
       <ContentTabs activeTab={activeTab} onTabChange={setActiveTab}>
         <TabsContent value="cuecards">
-          <CueCardGrid cards={mockCueCards} />
+          {loadingCards ? (
+            <div className="p-8 text-center">
+              <div className="text-4xl mb-4">🎨</div>
+              <p className="text-2xl font-display font-semibold text-primary">
+                Creating your learning cards...
+              </p>
+            </div>
+          ) : (
+            <CueCardGrid cards={cueCards} />
+          )}
         </TabsContent>
         
         <TabsContent value="quizzes" className="p-8">
-          <QuizCard
-            quiz={mockQuizzes[currentQuizIndex]}
-            onComplete={() => setCurrentQuizIndex((prev) => (prev + 1) % mockQuizzes.length)}
-          />
+          {loadingQuizzes ? (
+            <div className="text-center">
+              <div className="text-4xl mb-4">❓</div>
+              <p className="text-2xl font-display font-semibold text-primary">
+                Preparing fun quizzes...
+              </p>
+            </div>
+          ) : quizzes.length > 0 ? (
+            <QuizCard
+              quiz={quizzes[currentQuizIndex]}
+              onComplete={() => setCurrentQuizIndex((prev) => (prev + 1) % quizzes.length)}
+            />
+          ) : null}
         </TabsContent>
         
         <TabsContent value="games" className="p-8">
-          <GameCard game={mockGames[0]} />
+          {loadingGames ? (
+            <div className="text-center">
+              <div className="text-4xl mb-4">🎮</div>
+              <p className="text-2xl font-display font-semibold text-primary">
+                Loading your game...
+              </p>
+            </div>
+          ) : games.length > 0 ? (
+            <GameCard game={games[0]} />
+          ) : null}
         </TabsContent>
         
         <TabsContent value="stories" className="p-8">
-          <StoryCard
-            story={mockStories[currentStoryIndex]}
-            onNext={() => setCurrentStoryIndex((prev) => (prev + 1) % mockStories.length)}
-            onPrevious={() => setCurrentStoryIndex((prev) => (prev - 1 + mockStories.length) % mockStories.length)}
-          />
+          {loadingStories ? (
+            <div className="text-center">
+              <div className="text-4xl mb-4">📖</div>
+              <p className="text-2xl font-display font-semibold text-primary">
+                Writing stories for you...
+              </p>
+            </div>
+          ) : stories.length > 0 ? (
+            <StoryCard
+              story={stories[currentStoryIndex]}
+              onNext={() => setCurrentStoryIndex((prev) => (prev + 1) % stories.length)}
+              onPrevious={() => setCurrentStoryIndex((prev) => (prev - 1 + stories.length) % stories.length)}
+            />
+          ) : null}
         </TabsContent>
       </ContentTabs>
     </div>

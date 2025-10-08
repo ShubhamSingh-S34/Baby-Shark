@@ -17,8 +17,16 @@ export default function StoryCard({ story, onNext, onPrevious, showNavigation = 
         <h2 className="text-4xl font-display font-bold text-primary text-center">{story.title}</h2>
         
         <div className="grid grid-cols-2 gap-8">
-          <div className="w-full h-96 bg-gradient-to-br from-accent/20 to-secondary/20 rounded-xl flex items-center justify-center">
-            <span className="text-9xl">📖</span>
+          <div className="w-full h-96 bg-gradient-to-br from-accent/20 to-secondary/20 rounded-xl flex items-center justify-center overflow-hidden">
+            {story.imageUrl ? (
+              <img 
+                src={story.imageUrl} 
+                alt={story.title}
+                className="w-full h-full object-cover rounded-xl"
+              />
+            ) : (
+              <span className="text-9xl">📖</span>
+            )}
           </div>
           
           <div className="flex flex-col justify-center space-y-4">
