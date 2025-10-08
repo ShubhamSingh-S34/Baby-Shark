@@ -1,0 +1,82 @@
+import { useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { type Game } from "@shared/schema";
+
+interface GameCardProps {
+  game: Game;
+  onComplete?: () => void;
+}
+
+export default function GameCard({ game, onComplete }: GameCardProps) {
+  const [matches, setMatches] = useState<Record<string, string>>({});
+  const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
+
+  const leftItems = game.items.filter((_, i) => i % 2 === 0);
+  const rightItems = game.items.filter((_, i) => i % 2 === 1);
+
+  const handleLeftClick = (id: string) => {
+    setSelectedLeft(id);
+  };
+
+  const handleRightClick = (id: string) => {
+    if (selectedLeft) {
+      setMatches({ ...matches, [selectedLeft]: id });
+      setSelectedLeft(null);
+      
+      if (Object.keys(matches).length + 1 === leftItems.length) {
+        setTimeout(() => {
+          if (onComplete) onComplete();
+        }, 1000);
+      }
+    }
+  };
+
+  return (
+    <Card className="p-8 max-w-6xl mx-auto">
+      <div className="space-y-8">
+        <div className="text-center">
+          <h2 className="text-4xl font-display font-bold text-primary mb-2">{game.title}</h2>
+          <p className="text-xl font-body text-muted-foreground">Match the pairs!</p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-12">
+          <div className="space-y-4">
+            {leftItems.map((item) => (
+              <Button
+                key={item.id}
+                data-testid={`button-left-${item.id}`}
+                onClick={() => handleLeftClick(item.id)}
+                variant={selectedLeft === item.id ? "default" : matches[item.id] ? "secondary" : "outline"}
+                className="w-full h-20 text-lg font-display font-semibold rounded-xl"
+              >
+                {item.content}
+              </Button>
+            ))}
+          </div>
+          
+          <div className="space-y-4">
+            {rightItems.map((item) => (
+              <Button
+                key={item.id}
+                data-testid={`button-right-${item.id}`}
+                onClick={() => handleRightClick(item.id)}
+                variant="outline"
+                disabled={Object.values(matches).includes(item.id)}
+                className="w-full h-20 text-lg font-display font-semibold rounded-xl"
+              >
+                {item.content}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {Object.keys(matches).length === leftItems.length && (
+          <div className="text-center p-6 bg-muted/50 rounded-xl">
+            <p className="text-3xl font-display font-bold text-muted-foreground">Perfect! You matched them all! 🎉</p>
+          </div>
+        )}
+      </div>
+    </Card>
+  );
+}
