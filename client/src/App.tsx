@@ -22,6 +22,11 @@ function App() {
     localStorage.setItem("childProfile", JSON.stringify(newProfile));
   };
 
+  const handleReset = () => {
+    setProfile(null);
+    localStorage.removeItem("childProfile");
+  };
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
@@ -29,7 +34,7 @@ function App() {
         {!profile ? (
           <Registration onComplete={handleRegistrationComplete} />
         ) : (
-          <Dashboard profile={profile} />
+          <Dashboard profile={profile} onReset={handleReset} />
         )}
       </TooltipProvider>
     </QueryClientProvider>

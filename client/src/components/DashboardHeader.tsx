@@ -1,15 +1,17 @@
-import { Search } from "lucide-react";
+import { Search, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { type ChildProfile } from "@shared/schema";
 
 interface DashboardHeaderProps {
   profile: ChildProfile;
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  onReset: () => void;
 }
 
-export default function DashboardHeader({ profile, searchQuery, onSearchChange }: DashboardHeaderProps) {
+export default function DashboardHeader({ profile, searchQuery, onSearchChange, onReset }: DashboardHeaderProps) {
   return (
     <div className="bg-card border-b border-card-border p-6 space-y-6">
       <div className="flex items-center justify-between">
@@ -23,6 +25,15 @@ export default function DashboardHeader({ profile, searchQuery, onSearchChange }
             </Badge>
           </div>
         </div>
+        <Button
+          data-testid="button-start-over"
+          onClick={onReset}
+          variant="outline"
+          className="gap-2"
+        >
+          <RotateCcw className="h-4 w-4" />
+          Start Over
+        </Button>
       </div>
       
       <div className="relative">

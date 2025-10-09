@@ -11,9 +11,10 @@ import { type ChildProfile, type CueCard, type Quiz, type Game, type Story } fro
 
 interface DashboardProps {
   profile: ChildProfile;
+  onReset: () => void;
 }
 
-export default function Dashboard({ profile }: DashboardProps) {
+export default function Dashboard({ profile, onReset }: DashboardProps) {
   const [activeTab, setActiveTab] = useState("cuecards");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
@@ -54,6 +55,7 @@ export default function Dashboard({ profile }: DashboardProps) {
         profile={profile}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        onReset={onReset}
       />
       
       <ContentTabs activeTab={activeTab} onTabChange={setActiveTab}>
