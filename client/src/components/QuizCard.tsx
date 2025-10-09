@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { type Quiz } from "@shared/schema";
@@ -9,13 +9,15 @@ interface QuizCardProps {
   onComplete?: () => void;
 }
 
-// Fun emojis for quiz options
-const optionEmojis = ["🐻", "🦁", "🐼", "🦊", "🐯", "🐸", "🐷", "🐶"];
-const celebrationEmojis = ["🎉", "⭐", "✨", "🌟", "🎊", "🏆"];
-
 export default function QuizCard({ quiz, onComplete }: QuizCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
+
+  // Reset state when quiz changes
+  useEffect(() => {
+    setSelectedAnswer(null);
+    setShowResult(false);
+  }, [quiz]);
 
   const handleAnswerClick = (index: number) => {
     setSelectedAnswer(index);
@@ -63,9 +65,8 @@ export default function QuizCard({ quiz, onComplete }: QuizCardProps) {
                     : "outline"
                   : "outline"
               }
-              className="h-24 text-2xl font-display font-bold rounded-2xl gap-3"
+              className="h-24 text-2xl font-display font-bold rounded-2xl"
             >
-              <span className="text-4xl">{optionEmojis[index % optionEmojis.length]}</span>
               {option}
             </Button>
           ))}
@@ -76,17 +77,13 @@ export default function QuizCard({ quiz, onComplete }: QuizCardProps) {
             <div className="flex items-center justify-center gap-4">
               {isCorrect ? (
                 <>
-                  <span className="text-5xl">{celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)]}</span>
                   <CheckCircle2 className="w-10 h-10 text-muted-foreground" />
                   <p className="text-3xl font-display font-bold text-muted-foreground">Amazing! You got it!</p>
-                  <span className="text-5xl">{celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)]}</span>
                 </>
               ) : (
                 <>
-                  <span className="text-5xl">💪</span>
                   <XCircle className="w-10 h-10 text-destructive" />
                   <p className="text-3xl font-display font-bold text-destructive">Keep trying! You can do it!</p>
-                  <span className="text-5xl">🌈</span>
                 </>
               )}
             </div>
