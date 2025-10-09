@@ -4,7 +4,7 @@
 
 This is an interactive educational platform designed for children aged 2-8 years. The platform features a Google-like search experience where children can explore ANY topic they're curious about (e.g., "dinosaurs", "India", "fractions", "space"). The application provides age-appropriate learning content through four main activity types: Cue Cards, Quizzes, Games, and Stories. All content is dynamically generated using AI (OpenAI GPT-5 and Google Gemini) with comprehensive fallback content when API quotas are exceeded, ensuring the platform remains fully functional at all times.
 
-**User Flow**: Registration (name + age group) → Search page (Google-like interface) → Results page (displays all 4 content types for searched topic)
+**User Flow**: Registration (name + age group) → Search page (Google-like interface) → Results page (tabbed interface with Cue Cards, Quizzes, Games, and Stories for searched topic)
 
 ## User Preferences
 
@@ -16,7 +16,10 @@ Preferred communication style: Simple, everyday language.
 
 **Framework**: React 18 with TypeScript and Vite as the build tool
 
-**UI Components**: Radix UI primitives with shadcn/ui component library for consistent, accessible interface elements
+**UI Components**: 
+- Radix UI primitives with shadcn/ui component library for consistent, accessible interface elements
+- Tabbed interface on Results page using shadcn Tabs to display one content type at a time
+- Colorful gradient SVG placeholder images when AI image generation fails or hits quota limits
 
 **Styling Strategy**: 
 - Tailwind CSS with custom design system inspired by Khan Academy Kids and ABCmouse
