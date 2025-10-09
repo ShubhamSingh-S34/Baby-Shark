@@ -2,7 +2,9 @@
 
 ## Overview
 
-This is an interactive educational platform designed for children aged 2-8 years. The application provides age-appropriate learning content across multiple topics (Animals, Space, Nature, Colors, Numbers, Music) through four main activity types: Cue Cards, Quizzes, Games, and Stories. All content is dynamically generated using AI (OpenAI GPT-5 and Google Gemini) with comprehensive fallback content when API quotas are exceeded, ensuring the platform remains fully functional at all times.
+This is an interactive educational platform designed for children aged 2-8 years. The platform features a Google-like search experience where children can explore ANY topic they're curious about (e.g., "dinosaurs", "India", "fractions", "space"). The application provides age-appropriate learning content through four main activity types: Cue Cards, Quizzes, Games, and Stories. All content is dynamically generated using AI (OpenAI GPT-5 and Google Gemini) with comprehensive fallback content when API quotas are exceeded, ensuring the platform remains fully functional at all times.
+
+**User Flow**: Registration (name + age group) → Search page (Google-like interface) → Results page (displays all 4 content types for searched topic)
 
 ## User Preferences
 
@@ -23,11 +25,12 @@ Preferred communication style: Simple, everyday language.
 - Three primary fonts: Comfortaa (headings), Nunito (body), Comic Neue (playful accents)
 
 **State Management**:
-- TanStack Query (React Query) for server state and API caching
-- localStorage for persisting child profile data (name, age group, selected topic)
+- TanStack Query (React Query) for server state and API caching with automatic POST request handling
+- localStorage for persisting child profile data (name, age group)
 - Local component state using React hooks
+- Query keys with topic parameters trigger automatic POST requests via default queryFn
 
-**Routing**: Single-page application with conditional rendering (Registration → Dashboard) based on localStorage profile
+**Routing**: Single-page application with conditional rendering (Registration → Search → Results) based on localStorage profile
 
 **Key Design Patterns**:
 - Component composition with reusable UI primitives
@@ -51,7 +54,10 @@ Preferred communication style: Simple, everyday language.
 
 **AI Integration Strategy**:
 - Primary content generation via OpenAI GPT-5 (text) and Google Gemini 2.0 (images)
-- Graceful degradation to pre-generated fallback content when API limits exceeded
+- Graceful degradation to fallback content when API limits exceeded:
+  - Uses detailed templates for predefined topics (animals, space, nature, colors, numbers, music)
+  - Generates generic topic-specific content for any other search term (e.g., "dinosaurs" → "Dinosaurs Fact 1-15")
+  - Topic normalization to lowercase for consistent matching
 - Parallel image generation for cue cards to optimize load times
 - Base64-encoded data URLs for image delivery
 
