@@ -7,18 +7,23 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface CueCardGridProps {
   cards: CueCard[];
+  onComplete?: () => void;
 }
 
-export default function CueCardGrid({ cards }: CueCardGridProps) {
+export default function CueCardGrid({ cards, onComplete }: CueCardGridProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const currentCard = cards[currentIndex];
   const hasNext = currentIndex < cards.length - 1;
   const hasPrevious = currentIndex > 0;
+  const isLastCard = currentIndex === cards.length - 1;
 
   const goToNext = () => {
     if (hasNext) {
       setCurrentIndex(currentIndex + 1);
+    } else if (isLastCard && onComplete) {
+      // On last card, call onComplete to navigate to next tab
+      onComplete();
     }
   };
 
@@ -104,11 +109,11 @@ export default function CueCardGrid({ cards }: CueCardGridProps) {
         <Button
           data-testid="button-next-card"
           onClick={goToNext}
-          disabled={!hasNext}
+          disabled={!hasNext && !onComplete}
           size="lg"
           className="text-xl font-bold px-6"
         >
-          Next
+          {isLastCard && onComplete ? "Next Section" : "Next"}
           <ChevronRight className="h-6 w-6 ml-2" />
         </Button>
       </div>

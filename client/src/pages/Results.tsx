@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft, RotateCcw, BookOpen, Brain, Gamepad2, BookMarked } from "lucide-react";
+import { ArrowLeft, RotateCcw, BookOpen, Brain, Gamepad2, BookMarked, ChevronRight } from "lucide-react";
 import { type ChildProfile, type CueCard, type Quiz, type Game, type Story } from "@shared/schema";
 import CueCardGrid from "@/components/CueCardGrid";
 import QuizCard from "@/components/QuizCard";
@@ -22,6 +22,16 @@ interface ResultsProps {
 export default function Results({ profile, topic, defaultTab = "cuecards", onBack, onReset }: ResultsProps) {
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
   const [currentStoryIndex, setCurrentStoryIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState<string>(defaultTab);
+
+  // Navigate to next tab
+  const goToNextTab = () => {
+    const tabs = ["cuecards", "quizzes", "games", "stories"];
+    const currentTabIndex = tabs.indexOf(activeTab);
+    if (currentTabIndex < tabs.length - 1) {
+      setActiveTab(tabs[currentTabIndex + 1]);
+    }
+  };
 
   const { data: cueCardsData, isLoading: loadingCards } = useQuery({
     queryKey: ['/api/content/cuecards', topic, profile.ageGroup],
@@ -83,7 +93,7 @@ export default function Results({ profile, topic, defaultTab = "cuecards", onBac
       </div>
 
       <div className="max-w-7xl mx-auto px-8 py-12">
-        <Tabs defaultValue={defaultTab} className="w-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-4 mb-8" data-testid="tabs-content-types">
             <TabsTrigger value="cuecards" className="gap-2" data-testid="tab-cuecards">
               <BookOpen className="h-5 w-5" />
@@ -121,7 +131,7 @@ export default function Results({ profile, topic, defaultTab = "cuecards", onBac
                 </p>
               </div>
             ) : (
-              <CueCardGrid cards={cueCards} />
+              <CueCardGrid cards={cueCards} onComplete={goToNextTab} />
             )}
           </TabsContent>
 
@@ -143,14 +153,29 @@ export default function Results({ profile, topic, defaultTab = "cuecards", onBac
                 </p>
               </div>
             ) : quizzes.length > 0 ? (
-              <QuizCard
-                quiz={quizzes[currentQuizIndex]}
-                onComplete={() => {
-                  if (currentQuizIndex < quizzes.length - 1) {
-                    setTimeout(() => setCurrentQuizIndex(currentQuizIndex + 1), 2000);
-                  }
-                }}
-              />
+              <>
+                <QuizCard
+                  quiz={quizzes[currentQuizIndex]}
+                  onComplete={() => {
+                    if (currentQuizIndex < quizzes.length - 1) {
+                      setTimeout(() => setCurrentQuizIndex(currentQuizIndex + 1), 2000);
+                    }
+                  }}
+                />
+                {currentQuizIndex === quizzes.length - 1 && (
+                  <div className="flex justify-center mt-8">
+                    <Button
+                      onClick={goToNextTab}
+                      size="lg"
+                      className="text-xl font-bold px-8"
+                      data-testid="button-next-section"
+                    >
+                      Next: Games
+                      <ChevronRight className="h-6 w-6 ml-2" />
+                    </Button>
+                  </div>
+                )}
+              </>
             ) : (
               <Card className="p-12 text-center">
                 <p className="text-2xl text-muted-foreground">No quizzes available</p>
@@ -176,7 +201,20 @@ export default function Results({ profile, topic, defaultTab = "cuecards", onBac
                 </p>
               </div>
             ) : games.length > 0 ? (
-              <GameCard game={games[0]} />
+              <>
+                <GameCard game={games[0]} />
+                <div className="flex justify-center mt-8">
+                  <Button
+                    onClick={goToNextTab}
+                    size="lg"
+                    className="text-xl font-bold px-8"
+                    data-testid="button-next-section-games"
+                  >
+                    Next: Stories
+                    <ChevronRight className="h-6 w-6 ml-2" />
+                  </Button>
+                </div>
+              </>
             ) : (
               <Card className="p-12 text-center">
                 <p className="text-2xl text-muted-foreground">No games available</p>
