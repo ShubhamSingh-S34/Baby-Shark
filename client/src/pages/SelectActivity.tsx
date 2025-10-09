@@ -3,6 +3,7 @@ import { ArrowLeft, RotateCcw, BookOpen, Brain, Gamepad2, BookMarked } from "luc
 import { type ChildProfile } from "@shared/schema";
 import Results from "@/pages/Results";
 import { useState } from "react";
+import EducationalBackground from "@/components/EducationalBackground";
 
 interface SelectActivityProps {
   profile: ChildProfile;
@@ -68,7 +69,8 @@ export default function SelectActivity({ profile, topic, onBack, onReset }: Sele
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <EducationalBackground />
       <div className="border-b border-card-border bg-card sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-8 py-6 flex items-center justify-between">
           <div className="flex items-center gap-4">

@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Search as SearchIcon, RotateCcw, Sparkles } from "lucide-react";
 import { type ChildProfile } from "@shared/schema";
 import SelectActivity from "@/pages/SelectActivity";
+import EducationalBackground from "@/components/EducationalBackground";
 
 interface SearchProps {
   profile: ChildProfile;
@@ -33,8 +34,9 @@ export default function Search({ profile, onReset }: SearchProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <div className="absolute top-6 right-6">
+    <div className="min-h-screen bg-background flex flex-col relative">
+      <EducationalBackground />
+      <div className="absolute top-6 right-6 z-10">
         <Button
           data-testid="button-reset"
           onClick={onReset}
@@ -46,7 +48,7 @@ export default function Search({ profile, onReset }: SearchProps) {
         </Button>
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center px-8 pb-32">
+      <div className="flex-1 flex flex-col items-center justify-center px-8 pb-32 relative z-10">
         <div className="max-w-3xl w-full space-y-12">
           <div className="text-center space-y-6">
             <div className="flex items-center justify-center gap-4">
