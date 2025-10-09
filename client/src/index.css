@@ -354,4 +354,24 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+
+  /* 3D Card Effects */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .card-3d-pop {
+    animation: popIn 0.5s ease-out;
+  }
+
+  @keyframes popIn {
+    0% {
+      transform: rotateX(5deg) rotateY(-5deg) translateZ(0px) scale(0.9);
+      opacity: 0;
+    }
+    100% {
+      transform: rotateX(5deg) rotateY(-5deg) translateZ(50px) scale(1);
+      opacity: 1;
+    }
+  }
 }

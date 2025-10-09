@@ -17,6 +17,7 @@ const activities = [
   {
     id: "cuecards" as ActivityType,
     icon: BookOpen,
+    emoji: "📚",
     title: "Cue Cards",
     description: "Learn with visual cards and pictures",
     color: "bg-blue-200",
@@ -25,6 +26,7 @@ const activities = [
   {
     id: "quizzes" as ActivityType,
     icon: Brain,
+    emoji: "🧠",
     title: "Quizzes",
     description: "Test your knowledge with fun questions",
     color: "bg-purple-200",
@@ -33,6 +35,7 @@ const activities = [
   {
     id: "games" as ActivityType,
     icon: Gamepad2,
+    emoji: "🎮",
     title: "Games",
     description: "Play interactive learning games",
     color: "bg-green-200",
@@ -41,6 +44,7 @@ const activities = [
   {
     id: "stories" as ActivityType,
     icon: BookMarked,
+    emoji: "📖",
     title: "Stories",
     description: "Read exciting stories and adventures",
     color: "bg-orange-200",
@@ -95,15 +99,16 @@ export default function SelectActivity({ profile, topic, onBack, onReset }: Sele
       </div>
 
       <div className="max-w-6xl mx-auto px-8 py-16">
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-6">
+        <div className="text-center mb-16 space-y-4">
+          <div className="flex items-center justify-center gap-4">
             <span className="text-8xl animate-bounce">{profile.mascot}</span>
+            <span className="text-7xl">✨</span>
           </div>
-          <h2 className="text-5xl font-display font-bold text-foreground mb-4">
-            Hey, {profile.name}! Let's start learning
+          <h2 className="text-5xl font-display font-bold text-foreground">
+            Hey, {profile.name}! Let's start learning! 🚀
           </h2>
-          <p className="text-2xl text-muted-foreground">
-            Select what do you want to begin with:
+          <p className="text-3xl font-display text-muted-foreground">
+            Select what you want to begin with:
           </p>
         </div>
 
@@ -118,16 +123,17 @@ export default function SelectActivity({ profile, topic, onBack, onReset }: Sele
                 className="group relative bg-card border-4 border-dashed border-card-border rounded-3xl p-8 hover-elevate active-elevate-2 transition-all duration-300 text-center"
               >
                 <div className="flex flex-col items-center space-y-6">
-                  <div className={`w-32 h-32 ${activity.color} rounded-full flex items-center justify-center transition-transform group-hover:scale-110`}>
+                  <div className={`w-32 h-32 ${activity.color} rounded-full flex items-center justify-center transition-transform group-hover:scale-110 relative`}>
                     <div className={`w-24 h-24 ${activity.iconColor} rounded-full flex items-center justify-center`}>
                       <Icon className="h-12 w-12 text-white" />
                     </div>
+                    <span className="absolute -top-2 -right-2 text-5xl">{activity.emoji}</span>
                   </div>
                   <div>
-                    <h3 className="text-2xl font-display font-bold text-foreground mb-2">
+                    <h3 className="text-3xl font-display font-bold text-foreground mb-3">
                       {activity.title}
                     </h3>
-                    <p className="text-base text-muted-foreground">
+                    <p className="text-lg font-display text-muted-foreground">
                       {activity.description}
                     </p>
                   </div>

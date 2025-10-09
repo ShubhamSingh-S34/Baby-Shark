@@ -39,17 +39,22 @@ export default function RegistrationForm({ onComplete }: RegistrationFormProps) 
         {step === 1 && (
           <div className="space-y-8">
             <div className="text-center space-y-4">
-              <h1 className="text-5xl font-display font-bold text-primary">Welcome to Learn & Play!</h1>
-              <p className="text-2xl font-body text-foreground">Let's start your learning adventure!</p>
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <span className="text-6xl">🎉</span>
+                <span className="text-6xl">🌟</span>
+                <span className="text-6xl">✨</span>
+              </div>
+              <h1 className="text-6xl font-display font-bold text-primary">Welcome to Learn & Play!</h1>
+              <p className="text-3xl font-display text-foreground">Let's start your learning adventure! 🚀</p>
             </div>
             <div className="space-y-4">
-              <label className="text-2xl font-display font-semibold text-foreground block">What's your name?</label>
+              <label className="text-3xl font-display font-bold text-foreground block">What's your name? 🎨</label>
               <Input
                 data-testid="input-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
-                className="h-16 text-xl rounded-xl border-2 border-accent"
+                className="h-20 text-2xl rounded-2xl border-4 border-accent"
               />
             </div>
             <Button
@@ -67,7 +72,7 @@ export default function RegistrationForm({ onComplete }: RegistrationFormProps) 
         {step === 2 && (
           <div className="space-y-8">
             <div className="text-center space-y-4">
-              <h2 className="text-4xl font-display font-bold text-primary">How old are you?</h2>
+              <h2 className="text-5xl font-display font-bold text-primary">How old are you? 🎂</h2>
             </div>
             <div className="grid grid-cols-3 gap-6">
               {(["2-4", "4-6", "6-8"] as AgeGroup[]).map((age) => (
@@ -108,8 +113,8 @@ export default function RegistrationForm({ onComplete }: RegistrationFormProps) 
         {step === 3 && (
           <div className="space-y-8">
             <div className="text-center space-y-4">
-              <h2 className="text-4xl font-display font-bold text-primary">Choose your learning buddy!</h2>
-              <p className="text-xl text-muted-foreground">Pick a friend to join you on your adventure</p>
+              <h2 className="text-5xl font-display font-bold text-primary">Choose your learning buddy! 🎭</h2>
+              <p className="text-2xl font-display text-muted-foreground">Pick a friend to join you on your adventure ✨</p>
             </div>
             <div className="grid grid-cols-2 gap-6">
               {mascots.map((mascot) => (

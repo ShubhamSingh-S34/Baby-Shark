@@ -9,6 +9,10 @@ interface GameCardProps {
   onComplete?: () => void;
 }
 
+// Fun emojis for matching game
+const leftEmojis = ["🍎", "🍊", "🍋", "🍌", "🍇", "🍓", "🍒", "🥝"];
+const rightEmojis = ["🐻", "🦁", "🐼", "🦊", "🐯", "🐸", "🐷", "🐶"];
+
 // Shuffle function to randomize array order
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
@@ -77,16 +81,16 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
   const isMatchedRight = (rightId: string) => Object.values(matches).includes(rightId);
 
   return (
-    <Card className="p-8 max-w-6xl mx-auto">
-      <div className="space-y-8">
-        <div className="text-center">
-          <h2 className="text-4xl font-display font-bold text-primary mb-2">{game.title}</h2>
-          <p className="text-xl font-body text-muted-foreground">Match the pairs!</p>
+    <Card className="p-10 max-w-6xl mx-auto">
+      <div className="space-y-10">
+        <div className="text-center space-y-3">
+          <h2 className="text-5xl font-display font-bold text-primary mb-2">{game.title}</h2>
+          <p className="text-2xl font-body text-muted-foreground">🎮 Match the pairs! 🎯</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-12">
-          <div className="space-y-4">
-            {leftItems.map((item) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+          <div className="space-y-5">
+            {leftItems.map((item, idx) => {
               const matched = isMatched(item.id);
               const selected = selectedLeft === item.id;
               const isWrong = wrongMatch?.left === item.id;
@@ -98,19 +102,20 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
                   onClick={() => handleLeftClick(item.id)}
                   variant={matched ? "secondary" : selected ? "default" : "outline"}
                   disabled={matched}
-                  className={`w-full h-20 text-lg font-display font-semibold rounded-xl transition-all ${
+                  className={`w-full h-24 text-xl font-display font-bold rounded-2xl transition-all gap-3 ${
                     isWrong ? "ring-2 ring-destructive animate-pulse" : ""
                   }`}
                 >
-                  {matched && <Check className="h-5 w-5 mr-2" />}
+                  <span className="text-4xl">{leftEmojis[idx % leftEmojis.length]}</span>
+                  {matched && <Check className="h-6 w-6" />}
                   {item.content}
                 </Button>
               );
             })}
           </div>
           
-          <div className="space-y-4">
-            {rightItems.map((item) => {
+          <div className="space-y-5">
+            {rightItems.map((item, idx) => {
               const matched = isMatchedRight(item.id);
               const isWrong = wrongMatch?.right === item.id;
               
@@ -121,11 +126,12 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
                   onClick={() => handleRightClick(item.id)}
                   variant="outline"
                   disabled={matched || !selectedLeft}
-                  className={`w-full h-20 text-lg font-display font-semibold rounded-xl transition-all ${
+                  className={`w-full h-24 text-xl font-display font-bold rounded-2xl transition-all gap-3 ${
                     isWrong ? "ring-2 ring-destructive animate-pulse" : ""
                   } ${matched ? "opacity-50" : ""}`}
                 >
-                  {matched && <Check className="h-5 w-5 mr-2" />}
+                  <span className="text-4xl">{rightEmojis[idx % rightEmojis.length]}</span>
+                  {matched && <Check className="h-6 w-6" />}
                   {item.content}
                 </Button>
               );
@@ -134,8 +140,8 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
         </div>
 
         {Object.keys(matches).length === leftItems.length && (
-          <div className="text-center p-6 bg-muted/50 rounded-xl animate-in fade-in">
-            <p className="text-3xl font-display font-bold text-primary">Perfect! You matched them all! 🎉</p>
+          <div className="text-center p-8 bg-muted/50 rounded-2xl animate-in fade-in">
+            <p className="text-4xl font-display font-bold text-primary">🌟 Perfect! You matched them all! 🎉</p>
           </div>
         )}
       </div>

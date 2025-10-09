@@ -9,6 +9,10 @@ interface QuizCardProps {
   onComplete?: () => void;
 }
 
+// Fun emojis for quiz options
+const optionEmojis = ["🐻", "🦁", "🐼", "🦊", "🐯", "🐸", "🐷", "🐶"];
+const celebrationEmojis = ["🎉", "⭐", "✨", "🌟", "🎊", "🏆"];
+
 export default function QuizCard({ quiz, onComplete }: QuizCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
@@ -24,26 +28,26 @@ export default function QuizCard({ quiz, onComplete }: QuizCardProps) {
   const isCorrect = selectedAnswer === quiz.correctAnswer;
 
   return (
-    <Card className="p-8 max-w-4xl mx-auto">
-      <div className="space-y-8">
-        <div className="text-center space-y-4">
-          <div className="w-full h-64 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-xl flex items-center justify-center overflow-hidden">
+    <Card className="p-10 max-w-5xl mx-auto">
+      <div className="space-y-10">
+        <div className="text-center space-y-6">
+          <div className="w-full h-72 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-2xl flex items-center justify-center overflow-hidden">
             {quiz.imageUrl ? (
               <img 
                 src={quiz.imageUrl} 
                 alt={quiz.question}
-                className="w-full h-full object-cover rounded-xl"
+                className="w-full h-full object-cover rounded-2xl"
               />
             ) : (
-              <span className="text-8xl">❓</span>
+              <span className="text-9xl">❓</span>
             )}
           </div>
-          <h2 className="text-3xl font-playful font-bold text-card-foreground">
+          <h2 className="text-4xl font-display font-bold text-card-foreground leading-relaxed">
             {quiz.question}
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {quiz.options.map((option, index) => (
             <Button
               key={index}
@@ -59,25 +63,30 @@ export default function QuizCard({ quiz, onComplete }: QuizCardProps) {
                     : "outline"
                   : "outline"
               }
-              className="h-20 text-xl font-display font-semibold rounded-xl"
+              className="h-24 text-2xl font-display font-bold rounded-2xl gap-3"
             >
+              <span className="text-4xl">{optionEmojis[index % optionEmojis.length]}</span>
               {option}
             </Button>
           ))}
         </div>
 
         {showResult && (
-          <div className={`text-center p-6 rounded-xl ${isCorrect ? "bg-muted/50" : "bg-destructive/10"}`}>
-            <div className="flex items-center justify-center gap-3">
+          <div className={`text-center p-8 rounded-2xl ${isCorrect ? "bg-muted/50" : "bg-destructive/10"}`}>
+            <div className="flex items-center justify-center gap-4">
               {isCorrect ? (
                 <>
-                  <CheckCircle2 className="w-8 h-8 text-muted-foreground" />
-                  <p className="text-2xl font-display font-bold text-muted-foreground">Great job! 🎉</p>
+                  <span className="text-5xl">{celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)]}</span>
+                  <CheckCircle2 className="w-10 h-10 text-muted-foreground" />
+                  <p className="text-3xl font-display font-bold text-muted-foreground">Amazing! You got it!</p>
+                  <span className="text-5xl">{celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)]}</span>
                 </>
               ) : (
                 <>
-                  <XCircle className="w-8 h-8 text-destructive" />
-                  <p className="text-2xl font-display font-bold text-destructive">Try again! 💪</p>
+                  <span className="text-5xl">💪</span>
+                  <XCircle className="w-10 h-10 text-destructive" />
+                  <p className="text-3xl font-display font-bold text-destructive">Keep trying! You can do it!</p>
+                  <span className="text-5xl">🌈</span>
                 </>
               )}
             </div>

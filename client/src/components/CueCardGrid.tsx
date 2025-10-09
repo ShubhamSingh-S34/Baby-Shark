@@ -1,98 +1,103 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { type CueCard } from "@shared/schema";
-import { Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface CueCardGridProps {
   cards: CueCard[];
 }
 
 export default function CueCardGrid({ cards }: CueCardGridProps) {
-  const [selectedCard, setSelectedCard] = useState<CueCard | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const currentCard = cards[currentIndex];
+  const hasNext = currentIndex < cards.length - 1;
+  const hasPrevious = currentIndex > 0;
+
+  const goToNext = () => {
+    if (hasNext) {
+      setCurrentIndex(currentIndex + 1);
+    }
+  };
+
+  const goToPrevious = () => {
+    if (hasPrevious) {
+      setCurrentIndex(currentIndex - 1);
+    }
+  };
+
+  if (!currentCard) return null;
 
   return (
-    <>
-      <div className="p-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {cards.map((card) => (
-            <Card
-              key={card.id}
-              data-testid={`card-cue-${card.id}`}
-              onClick={() => setSelectedCard(card)}
-              className="overflow-hidden hover-elevate active-elevate-2 cursor-pointer transition-all"
-            >
-              <div className="aspect-square bg-muted flex items-center justify-center overflow-hidden">
-                {card.imageUrl ? (
-                  <img 
-                    src={card.imageUrl} 
-                    alt={card.title}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                    <span className="text-6xl">🎨</span>
-                  </div>
-                )}
+    <div className="p-8 flex flex-col items-center justify-center min-h-[600px]">
+      {/* Card with 3D Pop Effect */}
+      <div className="relative perspective-1000 w-full max-w-2xl">
+        <Card
+          key={currentIndex}
+          data-testid={`card-cue-${currentCard.id}`}
+          className="overflow-hidden transform-gpu transition-all duration-500 shadow-2xl card-3d-pop"
+          style={{
+            transform: 'rotateX(5deg) rotateY(-5deg) translateZ(50px)',
+            transformStyle: 'preserve-3d',
+          }}
+        >
+          {/* Image Section */}
+          <div className="aspect-video bg-muted flex items-center justify-center overflow-hidden">
+            {currentCard.imageUrl ? (
+              <img 
+                src={currentCard.imageUrl} 
+                alt={currentCard.title}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                <span className="text-9xl">🎨</span>
               </div>
-              <div className="p-6 space-y-2">
-                <h3 className="text-2xl font-display font-bold text-card-foreground">
-                  {card.title}
-                </h3>
-                <p className="text-base font-body text-muted-foreground line-clamp-2">
-                  {card.description}
-                </p>
-                <p className="text-sm text-primary font-semibold flex items-center gap-1">
-                  <Sparkles className="h-4 w-4" />
-                  Click to learn more!
-                </p>
-              </div>
-            </Card>
-          ))}
-        </div>
+            )}
+          </div>
+
+          {/* Content Section */}
+          <div className="p-8 space-y-4 bg-card">
+            <h3 className="text-4xl font-display font-bold text-card-foreground text-center">
+              {currentCard.title}
+            </h3>
+            <p className="text-2xl font-body text-card-foreground leading-relaxed text-center px-4">
+              {currentCard.description}
+            </p>
+          </div>
+        </Card>
       </div>
 
-      <Dialog open={!!selectedCard} onOpenChange={() => setSelectedCard(null)}>
-        <DialogContent className="max-w-3xl" data-testid="dialog-card-detail">
-          {selectedCard && (
-            <>
-              <DialogHeader>
-                <DialogTitle className="text-4xl font-display font-bold text-primary">
-                  {selectedCard.title}
-                </DialogTitle>
-              </DialogHeader>
-              <div className="space-y-6">
-                <div className="rounded-2xl overflow-hidden bg-muted">
-                  {selectedCard.imageUrl ? (
-                    <img 
-                      src={selectedCard.imageUrl} 
-                      alt={selectedCard.title}
-                      className="w-full h-auto max-h-96 object-contain"
-                    />
-                  ) : (
-                    <div className="w-full h-64 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                      <span className="text-8xl">🎨</span>
-                    </div>
-                  )}
-                </div>
-                <div className="bg-card-accent p-6 rounded-xl border-4 border-dashed border-accent">
-                  <div className="flex items-start gap-3">
-                    <Sparkles className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                    <p className="text-2xl font-body text-card-foreground leading-relaxed">
-                      {selectedCard.description}
-                    </p>
-                  </div>
-                </div>
-                <div className="text-center">
-                  <p className="text-xl text-muted-foreground font-semibold">
-                    Keep exploring to learn more! 🌟
-                  </p>
-                </div>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
-    </>
+      {/* Navigation Controls */}
+      <div className="flex items-center justify-center gap-6 mt-8">
+        <Button
+          data-testid="button-previous-card"
+          onClick={goToPrevious}
+          disabled={!hasPrevious}
+          size="lg"
+          variant="outline"
+          className="text-xl font-bold px-6"
+        >
+          <ChevronLeft className="h-6 w-6 mr-2" />
+          Previous
+        </Button>
+
+        <div className="text-lg font-semibold text-muted-foreground" data-testid="text-card-progress">
+          {currentIndex + 1} of {cards.length}
+        </div>
+
+        <Button
+          data-testid="button-next-card"
+          onClick={goToNext}
+          disabled={!hasNext}
+          size="lg"
+          className="text-xl font-bold px-6"
+        >
+          Next
+          <ChevronRight className="h-6 w-6 ml-2" />
+        </Button>
+      </div>
+    </div>
   );
 }
