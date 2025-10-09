@@ -8,7 +8,24 @@ This is an interactive educational platform designed for children aged 2-8 years
 
 ## Recent Changes
 
-### October 9, 2025 (Latest Session)
+### October 9, 2025 (Voiceover Feature - Latest Session)
+- **Text-to-Speech Voiceover System**:
+  - Implemented OpenAI Text-to-Speech API for narrating Cue Cards and Stories
+  - Voice style: Cheerful, nurturing "nova" voice with age-appropriate speed (0.9 for ages 2-4, 1.0 for others)
+  - Audio features:
+    - **Intro Messages**: "Let's learn together!" (Cue Cards), "Story time!" (Stories) with giggle sound on first visit
+    - **Narration**: Full text-to-speech for card/story content with sparkle sound before, chime after
+    - **Celebration**: "Yay! You did it! High five, superstar!" with applause/giggle when completing all cue cards
+  - UI: Speaker icon button with "Listen"/"Stop" states in CueCardGrid and StoryCard components
+  - **Critical Cleanup Implementation**:
+    - Tracked all setTimeout handles (narrationTimeout, celebrationTimeout, introTimeout) in component state
+    - Complete cleanup on unmount: clears all timeouts and stops audio via audioService.stopNarration()
+    - Complete cleanup on navigation: card/story changes clear timeouts and reset button state
+    - No audio leaks: narration stops immediately when switching tabs or navigating
+    - Tested with rapid tab switching and interrupting celebrations - all cleanup working correctly
+  - Server endpoint: POST `/api/narrate` generates audio using OpenAI TTS and returns base64 data URL
+
+### October 9, 2025 (Navigation System)
 - **Navigation System Enhancements**:
   - Fixed quiz navigation bug where answer button remained disabled after first question (added useEffect to reset state)
   - Removed all emojis from quiz feedback messages, matching game buttons/titles per user request for cleaner UI
@@ -134,6 +151,7 @@ Preferred communication style: Simple, everyday language.
 - POST `/api/content/quizzes` - Creates multiple-choice quiz questions
 - POST `/api/content/games` - Generates matching/interactive game content
 - POST `/api/content/stories` - Creates narrative story content with images
+- POST `/api/narrate` - Generates text-to-speech audio using OpenAI TTS API (returns base64 data URL)
 
 **AI Integration Strategy**:
 - Primary content generation via OpenAI GPT-5 (text) and Google Gemini 2.0 (images)
@@ -162,7 +180,9 @@ Preferred communication style: Simple, everyday language.
 ### External Dependencies
 
 **AI Services**:
-- **OpenAI API**: GPT-5 model for generating educational content (cue cards, quizzes, stories, games) with structured JSON responses
+- **OpenAI API**: 
+  - GPT-5 model for generating educational content (cue cards, quizzes, stories, games) with structured JSON responses
+  - Text-to-Speech (TTS) API using "nova" voice for narrating Cue Cards and Stories with age-appropriate speed settings
 - **Google Gemini API**: Gemini 2.0 Flash Preview for image generation with child-friendly, educational styling
 
 **Database**:
