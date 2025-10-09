@@ -8,7 +8,24 @@ This is an interactive educational platform designed for children aged 2-8 years
 
 ## Recent Changes
 
-### October 9, 2025 (Voiceover Feature - Latest Session)
+### October 9, 2025 (Bug Fixes & Content Update - Latest Session)
+- **Matching Game UI Fix**:
+  - Fixed critical text overlap bug in matching game for 6-8 age group with long questions
+  - Changed buttons from fixed height (`h-24`) to flexible layout (`min-h-24 h-auto`)
+  - Added text wrapping (`whitespace-normal`) and left alignment for readability
+  - Buttons now properly expand to accommodate long content without overflow
+  - Enhanced button internal structure with flex container for better spacing
+- **Age-Specific Fallback Content**:
+  - Completely rewrote fallback content system with comprehensive age-appropriate content
+  - Added 10 topics for each age group: Space, Animals, Dinosaurs, Colors, Numbers, India, Music, Ocean, Food, Alphabets
+  - **Ages 2-4 (Explorers)**: Simple content (e.g., "Cow says Moo", "Sun is big and bright")
+  - **Ages 4-6 (Curious Learners)**: Medium complexity (e.g., "Lions are kings of jungle", "Moon changes shape")
+  - **Ages 6-8 (Young Thinkers)**: Detailed facts (e.g., "Cheetahs run 100 km/h", "Earth orbits Sun in 365 days")
+  - Updated routes to pass ageGroup parameter to all fallback functions
+  - Fallback content now perfectly aligns with AI-generated content complexity levels
+- **Google Gemini API**: Updated API key for image generation
+
+### October 9, 2025 (Voiceover Feature)
 - **Text-to-Speech Voiceover System**:
   - Implemented OpenAI Text-to-Speech API for narrating Cue Cards and Stories
   - Voice style: Cheerful, nurturing "nova" voice with age-appropriate speed (0.9 for ages 2-4, 1.0 for others)
