@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { type Game } from "@shared/schema";
 import { Check } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface GameCardProps {
   game: Game;
@@ -27,6 +28,7 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
   const [matches, setMatches] = useState<Record<string, string>>({});
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [wrongMatch, setWrongMatch] = useState<{left: string, right: string} | null>(null);
+  const [celebrating, setCelebrating] = useState<boolean>(false);
 
   const leftItems = useMemo(() => 
     game.items.filter((_, i) => i % 2 === 0),
@@ -54,7 +56,10 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
       const leftItem = game.items.find(item => item.id === selectedLeft);
       
       if (leftItem && leftItem.matchId === id) {
-        // Correct match!
+        // Correct match! Show celebration
+        setCelebrating(true);
+        setTimeout(() => setCelebrating(false), 800);
+        
         const newMatches = { ...matches, [selectedLeft]: id };
         setMatches(newMatches);
         setSelectedLeft(null);
@@ -81,7 +86,36 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
   const isMatchedRight = (rightId: string) => Object.values(matches).includes(rightId);
 
   return (
-    <Card className="p-10 max-w-6xl mx-auto">
+    <Card className="p-10 max-w-6xl mx-auto relative">
+      {/* Celebration Animation - only renders when celebrating is true */}
+      {celebrating && (
+        <div className="absolute inset-0 pointer-events-none overflow-hidden z-50">
+          {[...Array(8)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute text-5xl"
+              initial={{ 
+                left: '50%', 
+                top: '50%', 
+                scale: 0,
+                rotate: 0,
+                opacity: 1
+              }}
+              animate={{ 
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                scale: [0, 1.5, 0],
+                rotate: Math.random() * 720,
+                opacity: [1, 1, 0]
+              }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              {['⭐', '✨', '🎉', '🌟'][i % 4]}
+            </motion.div>
+          ))}
+        </div>
+      )}
+
       <div className="space-y-10">
         <div className="text-center space-y-3">
           <h2 className="text-5xl font-display font-bold text-primary mb-2">{game.title}</h2>

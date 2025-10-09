@@ -87,8 +87,8 @@ export default {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
-        display: ["Comfortaa", "sans-serif"],
-        body: ["Nunito", "sans-serif"],
+        display: ["Baloo Bhai 2", "Fredoka", "Comfortaa", "sans-serif"],
+        body: ["Fredoka", "Baloo Bhai 2", "Nunito", "sans-serif"],
         playful: ["Comic Neue", "cursive"],
       },
       keyframes: {

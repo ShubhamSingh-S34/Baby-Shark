@@ -9,6 +9,7 @@ import CueCardGrid from "@/components/CueCardGrid";
 import QuizCard from "@/components/QuizCard";
 import GameCard from "@/components/GameCard";
 import StoryCard from "@/components/StoryCard";
+import ThemedBackground from "@/components/ThemedBackground";
 
 interface ResultsProps {
   profile: ChildProfile;
@@ -44,7 +45,8 @@ export default function Results({ profile, topic, defaultTab = "cuecards", onBac
   const stories: Story[] = (storiesData as any)?.stories || [];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <ThemedBackground topic={topic} />
       <div className="border-b border-card-border bg-card sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-8 py-6 flex items-center justify-between">
           <div className="flex items-center gap-4">

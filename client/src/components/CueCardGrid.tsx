@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { type CueCard } from "@shared/schema";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface CueCardGridProps {
   cards: CueCard[];
@@ -31,42 +32,55 @@ export default function CueCardGrid({ cards }: CueCardGridProps) {
 
   return (
     <div className="p-8 flex flex-col items-center justify-center min-h-[600px]">
-      {/* Card with 3D Pop Effect */}
+      {/* Card with 3D Pop Effect and Framer Motion */}
       <div className="relative perspective-1000 w-full max-w-2xl">
-        <Card
-          key={currentIndex}
-          data-testid={`card-cue-${currentCard.id}`}
-          className="overflow-hidden transform-gpu transition-all duration-500 shadow-2xl card-3d-pop"
-          style={{
-            transform: 'rotateX(5deg) rotateY(-5deg) translateZ(50px)',
-            transformStyle: 'preserve-3d',
-          }}
-        >
-          {/* Image Section */}
-          <div className="aspect-video bg-muted flex items-center justify-center overflow-hidden">
-            {currentCard.imageUrl ? (
-              <img 
-                src={currentCard.imageUrl} 
-                alt={currentCard.title}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                <span className="text-9xl">🎨</span>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentIndex}
+            initial={{ opacity: 0, x: 100, scale: 0.9 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -100, scale: 0.9 }}
+            transition={{ 
+              duration: 0.5, 
+              ease: "easeInOut",
+              scale: { duration: 0.3 }
+            }}
+          >
+            <Card
+              data-testid={`card-cue-${currentCard.id}`}
+              className="overflow-hidden transform-gpu shadow-2xl"
+              style={{
+                transform: 'rotateX(5deg) rotateY(-5deg) translateZ(50px)',
+                transformStyle: 'preserve-3d',
+              }}
+            >
+              {/* Image Section */}
+              <div className="aspect-video bg-muted flex items-center justify-center overflow-hidden">
+                {currentCard.imageUrl ? (
+                  <img 
+                    src={currentCard.imageUrl} 
+                    alt={currentCard.title}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                    <span className="text-9xl">🎨</span>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
-          {/* Content Section */}
-          <div className="p-8 space-y-4 bg-card">
-            <h3 className="text-4xl font-display font-bold text-card-foreground text-center">
-              {currentCard.title}
-            </h3>
-            <p className="text-2xl font-body text-card-foreground leading-relaxed text-center px-4">
-              {currentCard.description}
-            </p>
-          </div>
-        </Card>
+              {/* Content Section */}
+              <div className="p-8 space-y-4 bg-card">
+                <h3 className="text-4xl font-display font-bold text-card-foreground text-center">
+                  {currentCard.title}
+                </h3>
+                <p className="text-2xl font-body text-card-foreground leading-relaxed text-center px-4">
+                  {currentCard.description}
+                </p>
+              </div>
+            </Card>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Navigation Controls */}
