@@ -11,9 +11,13 @@ export const topicSchema = z.object({
 });
 export type Topic = z.infer<typeof topicSchema>;
 
+export const mascotSchema = z.enum(["🦁", "🐻", "🦊", "🐼"]);
+export type Mascot = z.infer<typeof mascotSchema>;
+
 export const childProfileSchema = z.object({
   name: z.string().min(1),
   ageGroup: ageGroupSchema,
+  mascot: mascotSchema,
 });
 export type ChildProfile = z.infer<typeof childProfileSchema>;
 

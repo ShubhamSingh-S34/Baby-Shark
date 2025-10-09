@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { type Game } from "@shared/schema";
@@ -8,12 +8,27 @@ interface GameCardProps {
   onComplete?: () => void;
 }
 
+// Shuffle function to randomize array order
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
 export default function GameCard({ game, onComplete }: GameCardProps) {
   const [matches, setMatches] = useState<Record<string, string>>({});
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
 
   const leftItems = game.items.filter((_, i) => i % 2 === 0);
-  const rightItems = game.items.filter((_, i) => i % 2 === 1);
+  
+  // Shuffle right items so answers aren't in order
+  const rightItems = useMemo(() => {
+    const items = game.items.filter((_, i) => i % 2 === 1);
+    return shuffleArray(items);
+  }, [game.items]);
 
   const handleLeftClick = (id: string) => {
     setSelectedLeft(id);

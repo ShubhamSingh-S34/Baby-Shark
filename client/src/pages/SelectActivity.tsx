@@ -96,6 +96,9 @@ export default function SelectActivity({ profile, topic, onBack, onReset }: Sele
 
       <div className="max-w-6xl mx-auto px-8 py-16">
         <div className="text-center mb-16">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <span className="text-8xl animate-bounce">{profile.mascot}</span>
+          </div>
           <h2 className="text-5xl font-display font-bold text-foreground mb-4">
             Hey, {profile.name}! Let's start learning
           </h2>

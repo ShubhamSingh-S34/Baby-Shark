@@ -56,13 +56,16 @@ export default function Results({ profile, topic, defaultTab = "cuecards", onBac
             >
               <ArrowLeft className="h-6 w-6" />
             </Button>
-            <div>
-              <h1 className="text-3xl font-display font-bold text-primary capitalize">
-                Learning about: {topic}
-              </h1>
-              <p className="text-lg text-muted-foreground">
-                {profile.name} • Age {profile.ageGroup}
-              </p>
+            <div className="flex items-center gap-3">
+              <span className="text-4xl">{profile.mascot}</span>
+              <div>
+                <h1 className="text-3xl font-display font-bold text-primary capitalize">
+                  Learning about: {topic}
+                </h1>
+                <p className="text-lg text-muted-foreground">
+                  {profile.name} • Age {profile.ageGroup}
+                </p>
+              </div>
             </div>
           </div>
           <Button

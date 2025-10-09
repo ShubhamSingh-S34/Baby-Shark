@@ -27,10 +27,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       let cards;
       try {
-        cards = await generateCueCards(topic, ageGroup, 15);
+        cards = await generateCueCards(topic, ageGroup, 3);
       } catch (apiError) {
         console.warn("OpenAI API error, using fallback content:", apiError);
-        cards = getFallbackCueCards(topic);
+        cards = getFallbackCueCards(topic).slice(0, 3);
       }
       
       // Generate images for each card in parallel

@@ -50,6 +50,7 @@ export default function Search({ profile, onReset }: SearchProps) {
         <div className="max-w-3xl w-full space-y-12">
           <div className="text-center space-y-6">
             <div className="flex items-center justify-center gap-4">
+              <span className="text-7xl animate-bounce">{profile.mascot}</span>
               <Sparkles className="h-16 w-16 text-primary" />
               <h1 className="text-6xl font-display font-bold text-primary">Learn & Play</h1>
             </div>
