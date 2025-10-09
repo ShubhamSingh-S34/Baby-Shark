@@ -20,6 +20,11 @@ Preferred communication style: Simple, everyday language.
 - **Server Framework**: Express.js with TypeScript in ES Module mode.
 - **API Endpoints**: Dedicated POST endpoints for generating Cue Cards, Quizzes, Games, Stories, and Text-to-Speech audio.
 - **AI Integration Strategy**: Primary content generation uses OpenAI GPT-5 (text) and Google Gemini 2.0 (images). The system gracefully degrades to detailed, age-appropriate fallback content when API limits are reached, ensuring continuous learning. Parallel image generation optimizes load times.
+- **Production Deployment**: 
+  - Health check endpoint at `/health` responds with `{"status": "ok"}` for deployment monitoring
+  - Environment detection via `NODE_ENV` (automatically set to "production" by Replit when published)
+  - Static file serving in production mode with SPA fallback routing
+  - Development mode uses Vite with HMR for rapid development
 
 ### Data Storage
 - **Current Implementation**: In-memory storage (`MemStorage` class).
