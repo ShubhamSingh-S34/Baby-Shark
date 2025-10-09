@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search as SearchIcon, RotateCcw, Sparkles } from "lucide-react";
 import { type ChildProfile } from "@shared/schema";
-import Results from "@/pages/Results";
+import SelectActivity from "@/pages/SelectActivity";
 
 interface SearchProps {
   profile: ChildProfile;
@@ -23,7 +23,7 @@ export default function Search({ profile, onReset }: SearchProps) {
 
   if (searchedTopic) {
     return (
-      <Results
+      <SelectActivity
         profile={profile}
         topic={searchedTopic}
         onBack={() => setSearchedTopic("")}

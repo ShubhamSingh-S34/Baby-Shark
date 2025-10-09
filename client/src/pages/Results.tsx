@@ -13,11 +13,12 @@ import StoryCard from "@/components/StoryCard";
 interface ResultsProps {
   profile: ChildProfile;
   topic: string;
+  defaultTab?: "cuecards" | "quizzes" | "games" | "stories";
   onBack: () => void;
   onReset: () => void;
 }
 
-export default function Results({ profile, topic, onBack, onReset }: ResultsProps) {
+export default function Results({ profile, topic, defaultTab = "cuecards", onBack, onReset }: ResultsProps) {
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
   const [currentStoryIndex, setCurrentStoryIndex] = useState(0);
 
@@ -77,7 +78,7 @@ export default function Results({ profile, topic, onBack, onReset }: ResultsProp
       </div>
 
       <div className="max-w-7xl mx-auto px-8 py-12">
-        <Tabs defaultValue="cuecards" className="w-full">
+        <Tabs defaultValue={defaultTab} className="w-full">
           <TabsList className="grid w-full grid-cols-4 mb-8" data-testid="tabs-content-types">
             <TabsTrigger value="cuecards" className="gap-2" data-testid="tab-cuecards">
               <BookOpen className="h-5 w-5" />
