@@ -10,10 +10,6 @@ interface GameCardProps {
   onComplete?: () => void;
 }
 
-// Fun emojis for matching game
-const leftEmojis = ["🍎", "🍊", "🍋", "🍌", "🍇", "🍓", "🍒", "🥝"];
-const rightEmojis = ["🐻", "🦁", "🐼", "🦊", "🐯", "🐸", "🐷", "🐶"];
-
 // Shuffle function to randomize array order
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
@@ -119,7 +115,7 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
       <div className="space-y-10">
         <div className="text-center space-y-3">
           <h2 className="text-5xl font-display font-bold text-primary mb-2">{game.title}</h2>
-          <p className="text-2xl font-body text-muted-foreground">🎮 Match the pairs! 🎯</p>
+          <p className="text-2xl font-body text-muted-foreground">Match the pairs!</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
@@ -140,7 +136,6 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
                     isWrong ? "ring-2 ring-destructive animate-pulse" : ""
                   }`}
                 >
-                  <span className="text-4xl">{leftEmojis[idx % leftEmojis.length]}</span>
                   {matched && <Check className="h-6 w-6" />}
                   {item.content}
                 </Button>
@@ -164,7 +159,6 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
                     isWrong ? "ring-2 ring-destructive animate-pulse" : ""
                   } ${matched ? "opacity-50" : ""}`}
                 >
-                  <span className="text-4xl">{rightEmojis[idx % rightEmojis.length]}</span>
                   {matched && <Check className="h-6 w-6" />}
                   {item.content}
                 </Button>
@@ -175,7 +169,7 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
 
         {Object.keys(matches).length === leftItems.length && (
           <div className="text-center p-8 bg-muted/50 rounded-2xl animate-in fade-in">
-            <p className="text-4xl font-display font-bold text-primary">🌟 Perfect! You matched them all! 🎉</p>
+            <p className="text-4xl font-display font-bold text-primary">Perfect! You matched them all!</p>
           </div>
         )}
       </div>
