@@ -132,12 +132,12 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
                   onClick={() => handleLeftClick(item.id)}
                   variant={matched ? "secondary" : selected ? "default" : "outline"}
                   disabled={matched}
-                  className={`w-full h-24 text-xl font-display font-bold rounded-2xl transition-all gap-3 ${
+                  className={`w-full min-h-24 h-auto text-xl font-display font-bold rounded-2xl transition-all gap-3 py-6 px-6 whitespace-normal text-left ${
                     isWrong ? "ring-2 ring-destructive animate-pulse" : ""
                   }`}
                 >
-                  {matched && <Check className="h-6 w-6" />}
-                  {item.content}
+                  {matched && <Check className="h-6 w-6 flex-shrink-0" />}
+                  <span className="flex-1">{item.content}</span>
                 </Button>
               );
             })}
@@ -155,12 +155,12 @@ export default function GameCard({ game, onComplete }: GameCardProps) {
                   onClick={() => handleRightClick(item.id)}
                   variant="outline"
                   disabled={matched || !selectedLeft}
-                  className={`w-full h-24 text-xl font-display font-bold rounded-2xl transition-all gap-3 ${
+                  className={`w-full min-h-24 h-auto text-xl font-display font-bold rounded-2xl transition-all gap-3 py-6 px-6 whitespace-normal text-left ${
                     isWrong ? "ring-2 ring-destructive animate-pulse" : ""
                   } ${matched ? "opacity-50" : ""}`}
                 >
-                  {matched && <Check className="h-6 w-6" />}
-                  {item.content}
+                  {matched && <Check className="h-6 w-6 flex-shrink-0" />}
+                  <span className="flex-1">{item.content}</span>
                 </Button>
               );
             })}

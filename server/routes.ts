@@ -31,7 +31,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         cards = await generateCueCards(topic, ageGroup, 3);
       } catch (apiError) {
         console.warn("OpenAI API error, using fallback content:", apiError);
-        cards = getFallbackCueCards(topic).slice(0, 3);
+        cards = getFallbackCueCards(topic, ageGroup).slice(0, 3);
       }
       
       // Generate images for each card in parallel
@@ -77,7 +77,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         quizzes = await generateQuizzes(topic, ageGroup, 4);
       } catch (apiError) {
         console.warn("OpenAI API error, using fallback content:", apiError);
-        quizzes = getFallbackQuizzes(topic);
+        quizzes = getFallbackQuizzes(topic, ageGroup);
       }
       
       // Generate images for each quiz
@@ -124,7 +124,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         stories = await generateStories(topic, ageGroup, 2);
       } catch (apiError) {
         console.warn("OpenAI API error, using fallback content:", apiError);
-        stories = getFallbackStories(topic);
+        stories = getFallbackStories(topic, ageGroup);
       }
       
       // Generate images for each story
@@ -170,7 +170,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         gameData = await generateGame(topic, ageGroup);
       } catch (apiError) {
         console.warn("OpenAI API error, using fallback content:", apiError);
-        gameData = getFallbackGame(topic);
+        gameData = getFallbackGame(topic, ageGroup);
       }
       
       const game = {
