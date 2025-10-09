@@ -104,5 +104,5 @@ Preferred communication style: Simple, everyday language.
 
 **Key Environment Variables Required**:
 - `OPENAI_API_KEY` - For content generation
-- `GEMINI_API_KEY` - For image generation
+- `GOOGLE_API_KEY` - For image generation
 - `DATABASE_URL` - For PostgreSQL connection (currently configured but unused)
