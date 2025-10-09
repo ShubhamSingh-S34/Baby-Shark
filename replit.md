@@ -4,7 +4,24 @@
 
 This is an interactive educational platform designed for children aged 2-8 years. The platform features a Google-like search experience where children can explore ANY topic they're curious about (e.g., "dinosaurs", "India", "fractions", "space"). The application provides age-appropriate learning content through four main activity types: Cue Cards, Quizzes, Games, and Stories. All content is dynamically generated using AI (OpenAI GPT-5 and Google Gemini) with comprehensive fallback content when API quotas are exceeded, ensuring the platform remains fully functional at all times.
 
-**User Flow**: Registration (name + age group) → Search page (Google-like interface) → Activity Selection page (choose Cue Cards, Quizzes, Games, or Stories) → Results page (all 4 tabs visible with selected activity open by default)
+**User Flow**: Registration (name + age + mascot) → Search page (Google-like interface) → Activity Selection page (choose Cue Cards, Quizzes, Games, or Stories) → Results page (all 4 tabs visible with selected activity open by default)
+
+## Recent Changes
+
+### October 9, 2025
+- **Registration Enhancements**:
+  - Replaced baby face emoji with age-appropriate fun emojis (2-4: 🐻, 4-6: 🦁, 6-8: 🚀)
+  - Added mascot selection step with 4 options (🦁 Leo, 🐻 Buddy, 🦊 Foxy, 🐼 Panda Pat)
+  - Mascot now appears on all pages (Search, SelectActivity, Results) for personalized experience
+- **Cue Cards Improvements**:
+  - Reduced from 15 to 3 cards per topic for better focus and engagement
+  - Added interactive "click to learn more" feature opening detail dialog
+  - Detail view shows large image and full description in a modal
+- **Matching Game Fixes**:
+  - Fixed shuffle algorithm using useState instead of useMemo for proper randomization
+  - Right column answers now properly shuffled (not in matching order with left column)
+  - Added visual feedback: checkmarks for correct matches, red pulse for wrong matches
+  - Completion message "Perfect! You matched them all! 🎉" appears when game complete
 
 ## User Preferences
 
@@ -50,7 +67,7 @@ Preferred communication style: Simple, everyday language.
 - Error handling middleware for consistent error responses
 
 **API Endpoints**:
-- POST `/api/content/cuecards` - Generates 15 cue cards with AI-generated images
+- POST `/api/content/cuecards` - Generates 3 cue cards with AI-generated images
 - POST `/api/content/quizzes` - Creates multiple-choice quiz questions
 - POST `/api/content/games` - Generates matching/interactive game content
 - POST `/api/content/stories` - Creates narrative story content with images
