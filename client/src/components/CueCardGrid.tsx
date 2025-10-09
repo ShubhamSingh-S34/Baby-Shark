@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { type CueCard } from "@shared/schema";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { audioService } from "@/lib/audioService";
 
 interface CueCardGridProps {
   cards: CueCard[];
@@ -12,18 +13,110 @@ interface CueCardGridProps {
 
 export default function CueCardGrid({ cards, onComplete }: CueCardGridProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isNarrating, setIsNarrating] = useState(false);
+  const [hasPlayedIntro, setHasPlayedIntro] = useState(false);
+  const [narrationTimeout, setNarrationTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [celebrationTimeout, setCelebrationTimeout] = useState<NodeJS.Timeout | null>(null);
 
   const currentCard = cards[currentIndex];
   const hasNext = currentIndex < cards.length - 1;
   const hasPrevious = currentIndex > 0;
   const isLastCard = currentIndex === cards.length - 1;
 
+  // Get age group from card (fallback to 4-6)
+  const ageGroup = currentCard?.ageGroup || "4-6";
+
+  // Play intro message when component mounts
+  useEffect(() => {
+    if (!hasPlayedIntro && cards.length > 0) {
+      setHasPlayedIntro(true);
+      audioService.playChime();
+      const introTimeout = setTimeout(() => {
+        audioService.playNarration(
+          "Hello, little explorer! Let's go on a learning adventure together!",
+          ageGroup
+        );
+      }, 500);
+
+      // Cleanup timeout on unmount
+      return () => {
+        clearTimeout(introTimeout);
+      };
+    }
+  }, [hasPlayedIntro, cards.length, ageGroup]);
+
+  // Stop narration when card changes
+  useEffect(() => {
+    if (narrationTimeout) {
+      clearTimeout(narrationTimeout);
+      setNarrationTimeout(null);
+    }
+    audioService.stopNarration();
+    setIsNarrating(false);
+  }, [currentIndex]);
+
+  // Cleanup narration on unmount
+  useEffect(() => {
+    return () => {
+      if (narrationTimeout) {
+        clearTimeout(narrationTimeout);
+      }
+      if (celebrationTimeout) {
+        clearTimeout(celebrationTimeout);
+      }
+      audioService.stopNarration();
+    };
+  }, [narrationTimeout, celebrationTimeout]);
+
+  // Play narration for current card
+  const handleNarrate = () => {
+    if (isNarrating) {
+      if (narrationTimeout) {
+        clearTimeout(narrationTimeout);
+        setNarrationTimeout(null);
+      }
+      audioService.stopNarration();
+      setIsNarrating(false);
+    } else {
+      setIsNarrating(true);
+      
+      // Play sparkle sound before narration
+      audioService.playSparkle();
+      
+      const timeout = setTimeout(() => {
+        const narrationText = `${currentCard.title}. ${currentCard.description}`;
+        audioService.playNarration(narrationText, ageGroup, () => {
+          setIsNarrating(false);
+          setNarrationTimeout(null);
+          // Play chime after narration
+          audioService.playChime();
+        });
+      }, 300);
+      setNarrationTimeout(timeout);
+    }
+  };
+
   const goToNext = () => {
     if (hasNext) {
       setCurrentIndex(currentIndex + 1);
     } else if (isLastCard && onComplete) {
-      // On last card, call onComplete to navigate to next tab
-      onComplete();
+      // Play celebration before navigating to next tab
+      audioService.stopNarration();
+      audioService.playApplause();
+      audioService.playGiggle();
+      const timeout = setTimeout(() => {
+        audioService.playNarration(
+          "Yay! You did it! You learned so much today. High five, superstar!",
+          ageGroup,
+          () => {
+            audioService.playChime();
+            setCelebrationTimeout(null);
+            // Navigate to next tab after celebration
+            onComplete();
+          }
+        );
+      }, 800);
+      setCelebrationTimeout(timeout);
     }
   };
 
@@ -82,6 +175,29 @@ export default function CueCardGrid({ cards, onComplete }: CueCardGridProps) {
                 <p className="text-2xl font-body text-card-foreground leading-relaxed text-center px-4">
                   {currentCard.description}
                 </p>
+                
+                {/* Voice Button */}
+                <div className="flex justify-center pt-4">
+                  <Button
+                    onClick={handleNarrate}
+                    size="lg"
+                    variant={isNarrating ? "default" : "outline"}
+                    className="text-lg font-bold px-8 gap-2"
+                    data-testid="button-narrate-cuecard"
+                  >
+                    {isNarrating ? (
+                      <>
+                        <VolumeX className="h-6 w-6" />
+                        Stop
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="h-6 w-6" />
+                        Listen
+                      </>
+                    )}
+                  </Button>
+                </div>
               </div>
             </Card>
           </motion.div>

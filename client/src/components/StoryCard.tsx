@@ -1,7 +1,9 @@
+import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { type Story } from "@shared/schema";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { audioService } from "@/lib/audioService";
 
 interface StoryCardProps {
   story: Story;
@@ -11,6 +13,79 @@ interface StoryCardProps {
 }
 
 export default function StoryCard({ story, onNext, onPrevious, showNavigation = true }: StoryCardProps) {
+  const [isNarrating, setIsNarrating] = useState(false);
+  const [hasPlayedIntro, setHasPlayedIntro] = useState(false);
+  const [narrationTimeout, setNarrationTimeout] = useState<NodeJS.Timeout | null>(null);
+
+  // Get age group from story (fallback to 4-6)
+  const ageGroup = story?.ageGroup || "4-6";
+
+  // Play intro message when component mounts
+  useEffect(() => {
+    if (!hasPlayedIntro) {
+      setHasPlayedIntro(true);
+      audioService.playChime();
+      const introTimeout = setTimeout(() => {
+        audioService.playNarration(
+          "Welcome to story time! Let me tell you a wonderful story!",
+          ageGroup
+        );
+      }, 500);
+
+      // Cleanup timeout on unmount
+      return () => {
+        clearTimeout(introTimeout);
+      };
+    }
+  }, [hasPlayedIntro, ageGroup]);
+
+  // Stop narration when story changes
+  useEffect(() => {
+    if (narrationTimeout) {
+      clearTimeout(narrationTimeout);
+      setNarrationTimeout(null);
+    }
+    audioService.stopNarration();
+    setIsNarrating(false);
+  }, [story.id]);
+
+  // Cleanup narration on unmount
+  useEffect(() => {
+    return () => {
+      if (narrationTimeout) {
+        clearTimeout(narrationTimeout);
+      }
+      audioService.stopNarration();
+    };
+  }, [narrationTimeout]);
+
+  // Play narration for current story
+  const handleNarrate = () => {
+    if (isNarrating) {
+      if (narrationTimeout) {
+        clearTimeout(narrationTimeout);
+        setNarrationTimeout(null);
+      }
+      audioService.stopNarration();
+      setIsNarrating(false);
+    } else {
+      setIsNarrating(true);
+      
+      // Play sparkle sound before narration
+      audioService.playSparkle();
+      
+      const timeout = setTimeout(() => {
+        const narrationText = `${story.title}. ${story.content}`;
+        audioService.playNarration(narrationText, ageGroup, () => {
+          setIsNarrating(false);
+          setNarrationTimeout(null);
+          // Play chime after narration
+          audioService.playChime();
+        });
+      }, 300);
+      setNarrationTimeout(timeout);
+    }
+  };
   return (
     <Card className="p-10 max-w-6xl mx-auto">
       <div className="space-y-10">
@@ -36,6 +111,30 @@ export default function StoryCard({ story, onNext, onPrevious, showNavigation = 
             <p className="text-2xl font-display leading-relaxed text-card-foreground">
               {story.content}
             </p>
+            
+            {/* Voice Button */}
+            <div className="flex justify-center pt-4">
+              <Button
+                onClick={handleNarrate}
+                size="lg"
+                variant={isNarrating ? "default" : "outline"}
+                className="text-lg font-bold px-8 gap-2"
+                data-testid="button-narrate-story"
+              >
+                {isNarrating ? (
+                  <>
+                    <VolumeX className="h-6 w-6" />
+                    Stop Story
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="h-6 w-6" />
+                    Listen to Story
+                  </>
+                )}
+              </Button>
+            </div>
+            
             <div className="flex gap-3 justify-center pt-4">
               <span className="text-4xl">🌟</span>
               <span className="text-4xl">✨</span>

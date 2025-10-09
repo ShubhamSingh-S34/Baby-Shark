@@ -12,6 +12,7 @@ import {
   generateQuizImage,
   generateStoryImage,
 } from "./ai/gemini";
+import { generateNarration } from "./ai/openai";
 import {
   getFallbackCueCards,
   getFallbackQuizzes,
@@ -185,6 +186,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error generating game:", error);
       res.status(500).json({ error: "Failed to generate game" });
+    }
+  });
+
+  // Text-to-Speech narration endpoint
+  app.post("/api/narrate", async (req, res) => {
+    try {
+      const { text, ageGroup } = req.body;
+      
+      if (!text) {
+        return res.status(400).json({ error: "Text is required" });
+      }
+
+      const audioBuffer = await generateNarration(text, ageGroup || "4-6");
+      
+      res.set({
+        'Content-Type': 'audio/mpeg',
+        'Content-Length': audioBuffer.length.toString(),
+      });
+      
+      res.send(audioBuffer);
+    } catch (error) {
+      console.error("Error generating narration:", error);
+      res.status(500).json({ error: "Failed to generate narration" });
     }
   });
 

@@ -304,3 +304,25 @@ Return a JSON object with a 'game' object in this exact format:
   const result = JSON.parse(response.choices[0].message.content || "{}");
   return result.game || { title: "Matching Game", items: [] };
 }
+
+// Text-to-Speech for narration with cheerful, story-like voice
+export async function generateNarration(text: string, ageGroup: string): Promise<Buffer> {
+  // Use different voice settings based on age group
+  const voiceSettings = {
+    "2-4": { voice: "nova" as const, speed: 0.9 }, // Slower, nurturing voice
+    "4-6": { voice: "shimmer" as const, speed: 0.95 }, // Warm, friendly voice
+    "6-8": { voice: "alloy" as const, speed: 1.0 }, // Clear, cheerful voice
+  };
+
+  const settings = voiceSettings[ageGroup as keyof typeof voiceSettings] || { voice: "nova" as const, speed: 0.95 };
+
+  const response = await openai.audio.speech.create({
+    model: "tts-1",
+    voice: settings.voice,
+    input: text,
+    speed: settings.speed,
+  });
+
+  const buffer = Buffer.from(await response.arrayBuffer());
+  return buffer;
+}
