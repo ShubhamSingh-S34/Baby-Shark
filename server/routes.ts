@@ -41,7 +41,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
             imageUrl = await generateCueCardImage(card.title, topic, ageGroup);
           } catch (imgError) {
             console.warn("Image generation error, using placeholder:", imgError);
-            imageUrl = `data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZTZjZCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmZjZiNmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7wn46oPC90ZXh0Pjwvc3ZnPg==`;
+            // Create colorful gradient placeholder based on index
+            const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E2'];
+            const color1 = colors[index % colors.length];
+            const color2 = colors[(index + 1) % colors.length];
+            const svg = `<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="grad${index}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:${color1};stop-opacity:1" /><stop offset="100%" style="stop-color:${color2};stop-opacity:1" /></linearGradient></defs><rect width="400" height="400" fill="url(#grad${index})"/><text x="50%" y="45%" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">${card.title}</text><text x="50%" y="60%" font-family="Arial, sans-serif" font-size="24" fill="white" text-anchor="middle" dominant-baseline="middle" opacity="0.9">Learn More!</text></svg>`;
+            imageUrl = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
           }
           return {
             id: `card-${index}`,
@@ -82,7 +87,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
             imageUrl = await generateQuizImage(quiz.question, topic, ageGroup);
           } catch (imgError) {
             console.warn("Image generation error, using placeholder:", imgError);
-            imageUrl = `data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZTZjZCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmZjZiNmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7imZQ8L3RleHQ+PC9zdmc+`;
+            // Create colorful gradient placeholder for quizzes
+            const colors = ['#9B59B6', '#3498DB', '#E74C3C', '#F39C12', '#1ABC9C', '#E67E22', '#2ECC71', '#C0392B'];
+            const color1 = colors[index % colors.length];
+            const color2 = colors[(index + 1) % colors.length];
+            const svg = `<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="quizgrad${index}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:${color1};stop-opacity:1" /><stop offset="100%" style="stop-color:${color2};stop-opacity:1" /></linearGradient></defs><rect width="400" height="400" fill="url(#quizgrad${index})"/><circle cx="200" cy="150" r="60" fill="white" opacity="0.3"/><text x="50%" y="55%" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">?</text><text x="50%" y="75%" font-family="Arial, sans-serif" font-size="28" fill="white" text-anchor="middle" dominant-baseline="middle" opacity="0.9">Quiz Time!</text></svg>`;
+            imageUrl = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
           }
           return {
             id: `quiz-${index}`,
@@ -124,7 +134,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
             imageUrl = await generateStoryImage(story.title, topic, ageGroup);
           } catch (imgError) {
             console.warn("Image generation error, using placeholder:", imgError);
-            imageUrl = `data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZTZjZCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNmZjZiNmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7wn5OWPC90ZXh0Pjwvc3ZnPg==`;
+            // Create colorful gradient placeholder for stories
+            const colors = ['#FF6B9D', '#C44569', '#F8B500', '#06BEB6', '#48C9B0', '#A29BFE', '#6C5CE7', '#FD79A8'];
+            const color1 = colors[index % colors.length];
+            const color2 = colors[(index + 1) % colors.length];
+            const svg = `<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="storygrad${index}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:${color1};stop-opacity:1" /><stop offset="100%" style="stop-color:${color2};stop-opacity:1" /></linearGradient></defs><rect width="400" height="400" fill="url(#storygrad${index})"/><rect x="100" y="120" width="200" height="160" rx="10" fill="white" opacity="0.3"/><text x="50%" y="50%" font-family="Arial, sans-serif" font-size="64" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">📖</text><text x="50%" y="75%" font-family="Arial, sans-serif" font-size="28" fill="white" text-anchor="middle" dominant-baseline="middle" opacity="0.9">Story Time!</text></svg>`;
+            imageUrl = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
           }
           return {
             id: `story-${index}`,
