@@ -60,6 +60,22 @@ export default {
           "4": "hsl(var(--chart-4) / <alpha-value>)",
           "5": "hsl(var(--chart-5) / <alpha-value>)",
         },
+        "tab-cuecards": {
+          DEFAULT: "hsl(var(--tab-cuecards) / <alpha-value>)",
+          foreground: "hsl(var(--tab-cuecards-foreground) / <alpha-value>)",
+        },
+        "tab-quizzes": {
+          DEFAULT: "hsl(var(--tab-quizzes) / <alpha-value>)",
+          foreground: "hsl(var(--tab-quizzes-foreground) / <alpha-value>)",
+        },
+        "tab-games": {
+          DEFAULT: "hsl(var(--tab-games) / <alpha-value>)",
+          foreground: "hsl(var(--tab-games-foreground) / <alpha-value>)",
+        },
+        "tab-stories": {
+          DEFAULT: "hsl(var(--tab-stories) / <alpha-value>)",
+          foreground: "hsl(var(--tab-stories-foreground) / <alpha-value>)",
+        },
         sidebar: {
           ring: "hsl(var(--sidebar-ring) / <alpha-value>)",
           DEFAULT: "hsl(var(--sidebar) / <alpha-value>)",
