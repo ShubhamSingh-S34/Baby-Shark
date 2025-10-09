@@ -14,7 +14,6 @@ export type Topic = z.infer<typeof topicSchema>;
 export const childProfileSchema = z.object({
   name: z.string().min(1),
   ageGroup: ageGroupSchema,
-  selectedTopic: z.string(),
 });
 export type ChildProfile = z.infer<typeof childProfileSchema>;
 

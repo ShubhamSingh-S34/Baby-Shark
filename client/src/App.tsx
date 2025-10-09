@@ -4,7 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Registration from "@/pages/Registration";
-import Dashboard from "@/pages/Dashboard";
+import Search from "@/pages/Search";
 import { type ChildProfile } from "@shared/schema";
 
 function App() {
@@ -34,7 +34,7 @@ function App() {
         {!profile ? (
           <Registration onComplete={handleRegistrationComplete} />
         ) : (
-          <Dashboard profile={profile} onReset={handleReset} />
+          <Search profile={profile} onReset={handleReset} />
         )}
       </TooltipProvider>
     </QueryClientProvider>

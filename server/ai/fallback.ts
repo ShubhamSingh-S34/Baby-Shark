@@ -205,18 +205,71 @@ const topicTemplates = {
   },
 };
 
+function generateGenericCueCards(topic: string): CueCardContent[] {
+  const topicCapitalized = topic.charAt(0).toUpperCase() + topic.slice(1);
+  return Array.from({ length: 15 }, (_, i) => ({
+    title: `${topicCapitalized} Fact ${i + 1}`,
+    description: `Learn interesting facts about ${topic}! There's so much to discover and explore about ${topic}.`
+  }));
+}
+
+function generateGenericQuizzes(topic: string): QuizContent[] {
+  const topicCapitalized = topic.charAt(0).toUpperCase() + topic.slice(1);
+  return [
+    { question: `What is something related to ${topic}?`, options: ["Option A", "Option B", "Option C", "Option D"], correctAnswer: 0 },
+    { question: `What do you know about ${topic}?`, options: ["Fact 1", "Fact 2", "Fact 3", "Fact 4"], correctAnswer: 1 },
+    { question: `Which is true about ${topic}?`, options: ["Choice 1", "Choice 2", "Choice 3", "Choice 4"], correctAnswer: 2 },
+    { question: `Can you identify this about ${topic}?`, options: ["Answer A", "Answer B", "Answer C", "Answer D"], correctAnswer: 3 },
+  ];
+}
+
+function generateGenericStories(topic: string): StoryContent[] {
+  const topicCapitalized = topic.charAt(0).toUpperCase() + topic.slice(1);
+  return [
+    { 
+      title: `The Adventure of ${topicCapitalized}`, 
+      content: `Once upon a time, there was a wonderful world of ${topic}. Every day brought new discoveries and exciting adventures. Children loved learning about ${topic} because it was so fascinating and fun!` 
+    },
+    { 
+      title: `Discovering ${topicCapitalized}`, 
+      content: `In a land far away, people studied and explored ${topic}. They found amazing things and shared their knowledge with everyone. Learning about ${topic} made the world a brighter place!` 
+    },
+  ];
+}
+
+function generateGenericGame(topic: string): GameContent {
+  const topicCapitalized = topic.charAt(0).toUpperCase() + topic.slice(1);
+  return {
+    title: `${topicCapitalized} Matching Game`,
+    items: [
+      { id: "1", content: `${topicCapitalized} Item 1`, matchId: "a" },
+      { id: "a", content: "Match 1", matchId: "1" },
+      { id: "2", content: `${topicCapitalized} Item 2`, matchId: "b" },
+      { id: "b", content: "Match 2", matchId: "2" },
+      { id: "3", content: `${topicCapitalized} Item 3`, matchId: "c" },
+      { id: "c", content: "Match 3", matchId: "3" },
+      { id: "4", content: `${topicCapitalized} Item 4`, matchId: "d" },
+      { id: "d", content: "Match 4", matchId: "4" },
+    ],
+  };
+}
+
 export function getFallbackCueCards(topic: string): CueCardContent[] {
-  return topicTemplates[topic as keyof typeof topicTemplates]?.cueCards || topicTemplates.animals.cueCards;
+  const normalized = topic.toLowerCase();
+  return topicTemplates[normalized as keyof typeof topicTemplates]?.cueCards || generateGenericCueCards(topic);
 }
 
 export function getFallbackQuizzes(topic: string): QuizContent[] {
-  return topicTemplates[topic as keyof typeof topicTemplates]?.quizzes || topicTemplates.animals.quizzes;
+  const normalized = topic.toLowerCase();
+  return topicTemplates[normalized as keyof typeof topicTemplates]?.quizzes || generateGenericQuizzes(topic);
 }
 
 export function getFallbackStories(topic: string): StoryContent[] {
-  return topicTemplates[topic as keyof typeof topicTemplates]?.stories || topicTemplates.animals.stories;
+  const normalized = topic.toLowerCase();
+  return topicTemplates[normalized as keyof typeof topicTemplates]?.stories || generateGenericStories(topic);
 }
 
 export function getFallbackGame(topic: string): GameContent {
-  return topicTemplates[topic as keyof typeof topicTemplates]?.game || topicTemplates.animals.game;
+  const normalized = topic.toLowerCase();
+  return topicTemplates[normalized as keyof typeof topicTemplates]?.game || generateGenericGame(topic);
 }
