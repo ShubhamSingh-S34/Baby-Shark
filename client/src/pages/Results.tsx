@@ -94,24 +94,144 @@ export default function Results({ profile, topic, defaultTab = "cuecards", onBac
 
       <div className="max-w-7xl mx-auto px-8 py-12">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4 mb-8" data-testid="tabs-content-types">
-            <TabsTrigger value="cuecards" className="gap-2" data-testid="tab-cuecards">
-              <BookOpen className="h-5 w-5" />
-              Cue Cards
-            </TabsTrigger>
-            <TabsTrigger value="quizzes" className="gap-2" data-testid="tab-quizzes">
-              <Brain className="h-5 w-5" />
-              Quizzes
-            </TabsTrigger>
-            <TabsTrigger value="games" className="gap-2" data-testid="tab-games">
-              <Gamepad2 className="h-5 w-5" />
-              Games
-            </TabsTrigger>
-            <TabsTrigger value="stories" className="gap-2" data-testid="tab-stories">
-              <BookMarked className="h-5 w-5" />
-              Stories
-            </TabsTrigger>
-          </TabsList>
+          {/* Colorful Icon-Based Tabs */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12" data-testid="tabs-content-types">
+            <Button
+              onClick={() => setActiveTab("cuecards")}
+              data-testid="tab-cuecards"
+              variant="ghost"
+              size="lg"
+              className={`relative flex-col gap-2 rounded-3xl transition-all duration-300 ${
+                activeTab === "cuecards"
+                  ? "bg-tab-cuecards text-tab-cuecards-foreground border-tab-cuecards"
+                  : "bg-card text-foreground"
+              }`}
+            >
+              <div className={`p-2 rounded-2xl transition-all duration-300 ${
+                activeTab === "cuecards" 
+                  ? "bg-white/20" 
+                  : "bg-tab-cuecards/20"
+              }`}>
+                <BookOpen className={`h-6 w-6 transition-all duration-300 ${
+                  activeTab === "cuecards" 
+                    ? "text-white" 
+                    : "text-tab-cuecards"
+                }`} />
+              </div>
+              <span className={`text-sm font-display font-bold transition-all duration-300 ${
+                activeTab === "cuecards" 
+                  ? "text-white" 
+                  : ""
+              }`}>
+                Cue Cards
+              </span>
+              {activeTab === "cuecards" && (
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-tab-cuecards rotate-45"></div>
+              )}
+            </Button>
+
+            <Button
+              onClick={() => setActiveTab("quizzes")}
+              data-testid="tab-quizzes"
+              variant="ghost"
+              size="lg"
+              className={`relative flex-col gap-2 rounded-3xl transition-all duration-300 ${
+                activeTab === "quizzes"
+                  ? "bg-tab-quizzes text-tab-quizzes-foreground border-tab-quizzes"
+                  : "bg-card text-foreground"
+              }`}
+            >
+              <div className={`p-2 rounded-2xl transition-all duration-300 ${
+                activeTab === "quizzes" 
+                  ? "bg-white/20" 
+                  : "bg-tab-quizzes/20"
+              }`}>
+                <Brain className={`h-6 w-6 transition-all duration-300 ${
+                  activeTab === "quizzes" 
+                    ? "text-white" 
+                    : "text-tab-quizzes"
+                }`} />
+              </div>
+              <span className={`text-sm font-display font-bold transition-all duration-300 ${
+                activeTab === "quizzes" 
+                  ? "text-white" 
+                  : ""
+              }`}>
+                Quizzes
+              </span>
+              {activeTab === "quizzes" && (
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-tab-quizzes rotate-45"></div>
+              )}
+            </Button>
+
+            <Button
+              onClick={() => setActiveTab("games")}
+              data-testid="tab-games"
+              variant="ghost"
+              size="lg"
+              className={`relative flex-col gap-2 rounded-3xl transition-all duration-300 ${
+                activeTab === "games"
+                  ? "bg-tab-games text-tab-games-foreground border-tab-games"
+                  : "bg-card text-foreground"
+              }`}
+            >
+              <div className={`p-2 rounded-2xl transition-all duration-300 ${
+                activeTab === "games" 
+                  ? "bg-white/20" 
+                  : "bg-tab-games/20"
+              }`}>
+                <Gamepad2 className={`h-6 w-6 transition-all duration-300 ${
+                  activeTab === "games" 
+                    ? "text-white" 
+                    : "text-tab-games"
+                }`} />
+              </div>
+              <span className={`text-sm font-display font-bold transition-all duration-300 ${
+                activeTab === "games" 
+                  ? "text-white" 
+                  : ""
+              }`}>
+                Games
+              </span>
+              {activeTab === "games" && (
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-tab-games rotate-45"></div>
+              )}
+            </Button>
+
+            <Button
+              onClick={() => setActiveTab("stories")}
+              data-testid="tab-stories"
+              variant="ghost"
+              size="lg"
+              className={`relative flex-col gap-2 rounded-3xl transition-all duration-300 ${
+                activeTab === "stories"
+                  ? "bg-tab-stories text-tab-stories-foreground border-tab-stories"
+                  : "bg-card text-foreground"
+              }`}
+            >
+              <div className={`p-2 rounded-2xl transition-all duration-300 ${
+                activeTab === "stories" 
+                  ? "bg-white/20" 
+                  : "bg-tab-stories/20"
+              }`}>
+                <BookMarked className={`h-6 w-6 transition-all duration-300 ${
+                  activeTab === "stories" 
+                    ? "text-white" 
+                    : "text-tab-stories"
+                }`} />
+              </div>
+              <span className={`text-sm font-display font-bold transition-all duration-300 ${
+                activeTab === "stories" 
+                  ? "text-white" 
+                  : ""
+              }`}>
+                Stories
+              </span>
+              {activeTab === "stories" && (
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-tab-stories rotate-45"></div>
+              )}
+            </Button>
+          </div>
 
           <TabsContent value="cuecards" data-testid="section-cuecards" className="mt-0">
             <div className="flex items-center gap-4 mb-8">
